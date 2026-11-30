@@ -1,10 +1,11 @@
 "use client";
-import Image from "next/image";
+import WaterImage from "./WaterImage";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 type Project = {
   num: string;
+  name: string;
   href: string;
   image: string;
   title: string;
@@ -18,13 +19,20 @@ type Project = {
   bgColor?: string;
 };
 
+// Product mockups: full of device bezels and UI labels, all of which look
+// broken when bent. So the warp stays low and the highlight does the work —
+// see WaterImage for why.
+const CARD_RIPPLE = 1.4;
+const CARD_SHEEN = 4;
+
 // SAT leads as the featured case study.
 const featured: Project = {
   num: "01",
+  name: "PrepMate",
   href: "/sat",
   image: "/images/sat-card.jpg",
-  title: "PrepMate — AI-Powered SAT Prep Platform",
-  desc: "Adaptive practice that helps students identify knowledge gaps, focus on what they need to improve, and build mastery across web and mobile.",
+  title: "Building an adaptive SAT platform",
+  desc: "From 0 to 1: Crafting personalized learning journeys and balancing AI autonomy with student control.",
   role: "UX/UI Design, Front-End",
   team: "Team of 3 · Design lead",
   year: "2025",
@@ -35,10 +43,11 @@ const featured: Project = {
 const projects: Project[] = [
   {
     num: "02",
+    name: "NutriWise",
     href: "/nutri",
     image: "/images/nutri-card.jpg",
-    title: "NutriWise — Personalized Nutrition App",
-    desc: "Meal planning that turns nutrition goals into practical meals and grocery lists, making healthy eating easier while keeping every food choice in the user's hands.",
+    title: "Personalized nutrition, on your terms",
+    desc: "Solo build. Turning user research into an AI-powered nutrition experience, designing a mixed-initiative approach that builds trust through transparent insights and meaningful user involvement.",
     role: "UX Research, UX/UI Design",
     team: "Solo",
     year: "2025",
@@ -46,10 +55,11 @@ const projects: Project[] = [
   },
   {
     num: "03",
+    name: "SF Public Library",
     href: "/sfpl",
     image: "/images/sfpl-card-ia-clean.png",
-    title: "SF Public Library — IA Redesign",
-    desc: "Restructuring navigation and content to help patrons find e-books, discover events, and access library services faster and with less frustration.",
+    title: "Rebuilding a library\u2019s information architecture",
+    desc: "Restructuring navigation and content to help patrons find and access library services faster and with less frustration.",
     role: "Information Architecture, UX Research",
     team: "Team of 3",
     year: "2024",
@@ -71,11 +81,13 @@ function FeaturedCard({ p }: { p: Project }) {
           className="relative aspect-[16/11] md:aspect-auto md:min-h-[360px] overflow-hidden"
           style={{ background: p.bgColor || "#e0ddd7" }}
         >
-          <Image
+          <WaterImage
             src={p.image}
             alt={p.title}
             fill
             sizes="(max-width: 768px) 100vw, 55vw"
+            strength={CARD_RIPPLE}
+            sheen={CARD_SHEEN}
             className={`${p.fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-[600ms] group-hover:scale-[1.04]`}
           />
         </div>
@@ -83,7 +95,7 @@ function FeaturedCard({ p }: { p: Project }) {
         {/* Details */}
         <div className="flex flex-col pt-6 md:pt-1 md:pl-10 md:pb-1">
           <div className="font-body text-[11px] tracking-[0.16em] uppercase text-[#4A5565] opacity-70 mb-4">
-            {p.num} · Featured
+            {p.num} · {p.name}
           </div>
           <h3
             className="font-heading font-medium text-[#1a1a1a] tracking-[-0.01em]"
@@ -121,17 +133,19 @@ function ProjectCard({ p }: { p: Project }) {
         className="aspect-[4/3] overflow-hidden relative mb-4"
         style={{ background: p.bgColor || "#e0ddd7" }}
       >
-        <Image
+        <WaterImage
           src={p.image}
           alt={p.title}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
+          strength={CARD_RIPPLE}
+          sheen={CARD_SHEEN}
           className={`${p.fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-[600ms] group-hover:scale-105`}
         />
       </div>
 
       <div className="font-body text-[11px] tracking-[0.16em] uppercase text-[#4A5565] opacity-70 mb-2">
-        {p.num}
+        {p.num} · {p.name}
       </div>
       <h3 className="font-heading text-[1.2rem] font-medium text-[#1a1a1a] tracking-[-0.01em] leading-snug">
         {p.title}

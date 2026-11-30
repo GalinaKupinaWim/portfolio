@@ -251,7 +251,7 @@ export default function ExperienceSection() {
     <section ref={sectionRef} id="experience-sec" className="px-5 md:px-16 pt-10 pb-20">
       <div className="flex flex-col gap-1.5 sm:flex-row sm:justify-between sm:items-end mb-8 sm:mb-14">
         <h2
-          className="reveal font-body font-medium text-[#1a1a1a]"
+          className="reveal font-body font-medium text-[#1B2B4B]"
           style={{ fontSize: "clamp(1.6rem,4vw,2.8rem)" }}
         >
           experience.

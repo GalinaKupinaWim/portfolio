@@ -4,8 +4,8 @@ import Image from "next/image";
 import GKUXIntroAnimation from "./GKUXIntroAnimation";
 
 const PHRASES = [
-  "AI Products",
-  "0→1 Products",
+  "AI-Powered Products",
+  "0→1 Product Design",
   "Human–AI Interaction",
   "Conversational UX",
   "UX Research",
@@ -255,9 +255,9 @@ export default function Hero() {
           Designing intuitive experiences for AI-powered and digital products.
         </h2>
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full border-2 border-[#1a1a1a] overflow-hidden flex-shrink-0 relative">
+          <div className="w-14 h-14 rounded-full border-2 border-[#1B2B4B] overflow-hidden flex-shrink-0 relative">
             <Image
-              src="/images/galina-portrait.png"
+              src="/images/galina-avatar.webp"
               alt="Galina Kupina"
               fill
               sizes="56px"
@@ -293,7 +293,7 @@ export default function Hero() {
               <span className="opacity-60 whitespace-nowrap flex-shrink-0 font-body">Specializing in</span>
               <span
                 ref={twRef}
-                className="font-medium text-[#1a1a1a] typewriter-cursor whitespace-nowrap overflow-hidden font-body"
+                className="font-medium typewriter-cursor whitespace-nowrap overflow-hidden font-body"
               />
             </div>
             <button

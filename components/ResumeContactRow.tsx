@@ -36,10 +36,10 @@ export default function ResumeContactRow() {
         onClick={copyEmail}
         title="Click to copy email"
         aria-label={copied ? "Email copied" : "Copy email address"}
-        className="group/e bg-transparent border-none p-0 cursor-pointer font-body text-[#364153] inline-flex items-center gap-1.5"
+        className="group/e bg-transparent border-none p-0 cursor-pointer font-body text-[#1B2B4B] inline-flex items-center gap-1.5"
         style={{ fontSize: "0.92rem" }}
       >
-        <span className="border-b border-transparent group-hover/e:border-[#364153]/40 transition-colors">
+        <span className="border-b border-transparent group-hover/e:border-[#1B2B4B]/40 transition-colors">
           {EMAIL}
         </span>
         {copied ? (
@@ -65,10 +65,10 @@ export default function ResumeContactRow() {
         href={LINKEDIN}
         target="_blank"
         rel="noopener noreferrer"
-        className="contact-linkedin group/q font-body text-[#364153] no-underline inline-flex items-center gap-1.5"
+        className="contact-linkedin group/q font-body text-[#1B2B4B] no-underline inline-flex items-center gap-1.5"
         style={{ fontSize: "0.92rem" }}
       >
-        <span className="border-b border-transparent group-hover/q:border-[#364153]/40 transition-colors">
+        <span className="border-b border-transparent group-hover/q:border-[#1B2B4B]/40 transition-colors">
           <span className="print:hidden">LinkedIn</span>
           <span className="hidden print:inline">{LINKEDIN_PRINTED}</span>
         </span>

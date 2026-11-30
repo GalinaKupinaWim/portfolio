@@ -48,3 +48,6 @@ skills-lock.json
 
 # scratch / stray assets
 /put_hero.png
+
+# scratch: hero design canvas
+/.hero-canvas/

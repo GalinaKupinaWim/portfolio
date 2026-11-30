@@ -70,7 +70,11 @@ function computeTransform(
   cfg: LetterConfig,
   frame: number,
   boxW: number,
-  boxH: number
+  boxH: number,
+  /* Once the intro has played out the signature move is driven by the pointer
+     instead of the timeline: 0 puts GK squarely back above UX, 1 is where the
+     animation left it. */
+  sigOverride: number | null = null
 ) {
   const localFrame = frame - cfg.enterAt;
   const enterEase =
@@ -116,12 +120,15 @@ function computeTransform(
   let originY = "50%";
 
   if (cfg.signature) {
-    const sigProgress = interp(
-      frame,
-      [cfg.signature.startFrame, cfg.signature.endFrame],
-      [0, 1],
-      easeInOut
-    );
+    const sigProgress =
+      sigOverride !== null
+        ? sigOverride
+        : interp(
+            frame,
+            [cfg.signature.startFrame, cfg.signature.endFrame],
+            [0, 1],
+            easeInOut
+          );
     sigX = cfg.signature.dx * sigProgress;
     sigY = cfg.signature.dy * sigProgress;
     sigRotate = cfg.signature.rotate * sigProgress;
@@ -151,21 +158,65 @@ export default function GKUXIntroAnimation() {
   const rafRef = useRef<number | null>(null);
   const [scale, setScale] = useState(1);
 
-  // Animation loop
-  useEffect(() => {
+  // Pointer scrub. `sig` is what gets rendered; it eases toward `targetRef`,
+  // which the pointer sets and which falls back to 1 — where the intro ended —
+  // once the pointer leaves or goes still.
+  const [sig, setSig] = useState<number | null>(null);
+  const sigRef = useRef(1);
+  const targetRef = useRef(1);
+  const introDoneRef = useRef(false);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrubbableRef = useRef(false);
+
+  // Animation loop. Runs for the intro, then only while the scrub is still
+  // moving — pointermove restarts it, so an idle logo costs nothing.
+  const ensureLoop = () => {
+    if (rafRef.current !== null) return;
     const tick = (now: number) => {
+      rafRef.current = null;
       if (startTimeRef.current === null) startTimeRef.current = now;
       const elapsedMs = now - startTimeRef.current;
       const f = Math.min(Math.floor((elapsedMs / 1000) * FPS), TOTAL_FRAMES - 1);
       setFrame(f);
-      if (f < TOTAL_FRAMES - 1) {
-        rafRef.current = requestAnimationFrame(tick);
+
+      const introRunning = f < TOTAL_FRAMES - 1;
+      if (!introRunning) introDoneRef.current = true;
+
+      let settling = false;
+      if (introDoneRef.current) {
+        const diff = targetRef.current - sigRef.current;
+        if (Math.abs(diff) > 0.0008) {
+          sigRef.current += diff * 0.16;
+          setSig(sigRef.current);
+          settling = true;
+        } else if (sigRef.current !== targetRef.current) {
+          sigRef.current = targetRef.current;
+          setSig(sigRef.current);
+        }
       }
+
+      if (introRunning || settling) rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
+  };
+
+  useEffect(() => {
+    ensureLoop();
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Mouse only: on touch this would fight the page scroll, and the gesture has
+  // no meaning without a pointer to follow.
+  useEffect(() => {
+    scrubbableRef.current =
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
 
   // Responsive scale - the animation is designed for 1920x1080 logical canvas;
@@ -277,11 +328,41 @@ export default function GKUXIntroAnimation() {
     },
   ];
 
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!scrubbableRef.current || !introDoneRef.current) return;
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    // The letters occupy startX..startX+gridW of the 1920 canvas, scaled.
+    const spanLeft = rect.left + startX * scale;
+    const spanWidth = gridW * scale;
+    const u = (e.clientX - spanLeft) / spanWidth;
+    targetRef.current = Math.min(1, Math.max(0, u));
+    ensureLoop();
+    // Hand back to the resting pose once the pointer goes still. This has to be
+    // a timer, not a check inside the loop — the loop stops as soon as the
+    // scrub settles, so it would never notice.
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = setTimeout(() => {
+      targetRef.current = 1;
+      ensureLoop();
+    }, 700);
+  };
+
+  const onPointerLeave = () => {
+    if (!scrubbableRef.current) return;
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    targetRef.current = 1;
+    ensureLoop();
+  };
+
   return (
     <div
       ref={containerRef}
       className="relative w-full"
       style={{ aspectRatio: "1920 / 1080" }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
     >
       <div
         style={{
@@ -295,7 +376,7 @@ export default function GKUXIntroAnimation() {
         }}
       >
         {letters.map((cfg) => {
-          const t = computeTransform(cfg, frame, letterW, letterH);
+          const t = computeTransform(cfg, frame, letterW, letterH, sig);
           return (
             <div
               key={cfg.char}

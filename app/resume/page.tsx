@@ -35,7 +35,7 @@ export default function ResumePage() {
           </p>
 
           <h1
-            className="font-body font-medium text-[#1a1a1a] mb-3"
+            className="font-body font-medium text-[#1B2B4B] mb-3"
             style={{
               // Outranks the section headings (clamp(1.6rem,4vw,2.8rem)) at
               // every width, so the name sits at the top of the ladder.

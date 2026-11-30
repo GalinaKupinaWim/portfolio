@@ -2,6 +2,14 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import CaseStudyNav from "@/components/CaseStudyNav";
+import PrepMateHero, { type HeroLabels } from "@/components/PrepMateHero";
+import PrepMateFlowDemo from "@/components/PrepMateFlowDemo";
+
+/* Which hero label treatment to show. Change this one word and save:
+   "note" — quiet grey margin note, hairline leader
+   "rule" — uppercase heading type under a short solid rule
+   "chip" — the original pale-blue pill */
+const HERO_LABELS: HeroLabels = "rule";
 
 /* ─── SAT / PrepMate design tokens ─── */
 const SAT = {
@@ -227,39 +235,7 @@ export default function SATPage() {
     <div ref={pageRef}>
       <CaseStudyNav tag="PrepMate · Case Study" />
 
-      {/* ── Hero ── */}
-      <div id="overview" className="px-6 md:px-14 pt-14 pb-8 max-w-[1200px] mx-auto scroll-mt-24">
-        <PillLight>UX/UI Design · Front-End (HTML/CSS)</PillLight>
-        <PageH1>AI-Powered SAT Prep Platform</PageH1>
-        <PageSub>PrepMate — EdTech · Team Project</PageSub>
-
-        {/* Phase 06 sits ~70% down a very long page; say it's there up front. */}
-        <div
-          className="mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl px-4 py-3"
-          style={{ background: SAT.brandLight, border: `1px solid ${SAT.brandBorder}` }}
-        >
-          <span className="font-body text-[0.875rem] font-semibold" style={{ color: SAT.brand }}>
-            2026 update
-          </span>
-          <span className="font-body text-[0.875rem]" style={{ color: SAT.bodyText }}>
-            I came back solo to design the AI layer — six screens and a control model.
-          </span>
-          <a
-            href="#ai-layer"
-            className="font-body text-[0.875rem] font-medium no-underline whitespace-nowrap hover:opacity-70 transition-opacity"
-            style={{ color: SAT.brand }}
-          >
-            Read Phase 06 →
-          </a>
-        </div>
-      </div>
-
-      {/* ── Hero image ── */}
-      <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
-        <div className="relative w-full" style={{ aspectRatio: "1560/1008" }}>
-          <Image src="/images/PrepMate-hero-v2.png" alt="SAT Hero" fill sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(100vw - 112px), 1088px" className="object-contain" priority />
-        </div>
-      </div>
+      <PrepMateHero labels={HERO_LABELS} />
 
       {/* ── Meta ── */}
       <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
@@ -648,6 +624,7 @@ export default function SATPage() {
               <PhaseBadge label="Phase 06" />
               <PillLight>AI Strategy · Solo · 2026</PillLight>
             </div>
+            <PrepMateFlowDemo />
             <Body className="max-w-3xl">
               This part came later. After completing Stanford&apos;s <strong>UI/UX Design for AI
               Products</strong> program, I returned to PrepMate to put my new knowledge into practice,
