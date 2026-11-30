@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import CaseStudyNav from "@/components/CaseStudyNav";
 import PrepMateHero, { type HeroLabels } from "@/components/PrepMateHero";
 import PrepMateFlowDemo from "@/components/PrepMateFlowDemo";
+import PrepMateControlScale from "@/components/PrepMateControlScale";
 
 /* Which hero label treatment to show. Change this one word and save:
    "note" — quiet grey margin note, hairline leader
@@ -278,7 +279,60 @@ export default function SATPage() {
         </div>
       </section>
 
-      <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
+      {/* ── Two doors ──
+          The 2026 AI layer is the differentiator but sits halfway down a long
+          page, so a reader working through the phases in order can drop out
+          before reaching it. Two entry points let them choose, and put the solo
+          work first. The 2025 metrics stay with the 2025 work, which is the
+          only part they actually measure. */}
+      <div className="px-6 md:px-14 max-w-[1200px] mx-auto pt-14">
+        <div className="font-body text-[0.6875rem] uppercase tracking-[0.14em] font-semibold mb-5" style={{ color: SAT.muted }}>
+          This case study has two parts
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a
+            href="#ai-layer"
+            className="no-underline block rounded-xl p-6 transition-shadow hover:shadow-md"
+            style={{ background: SAT.brandLight, border: `1px solid ${SAT.brandBorder}` }}
+          >
+            <div className="font-body text-[0.6875rem] uppercase tracking-[0.12em] font-semibold mb-2" style={{ color: SAT.brand }}>
+              2026 · Solo
+            </div>
+            <div className="font-heading text-[1.25rem] font-medium mb-2" style={{ color: SAT.dark }}>
+              The AI layer
+            </div>
+            <p className="font-body text-[0.9375rem] leading-[1.7] mb-3" style={{ color: SAT.subtleText }}>
+              Six screens and a control model deciding how far the coach acts on its own, and how
+              the student takes it back.
+            </p>
+            <span className="font-body text-[0.875rem] font-medium" style={{ color: SAT.brand }}>
+              Read this first →
+            </span>
+          </a>
+
+          <a
+            href="#process"
+            className="no-underline block rounded-xl p-6 transition-shadow hover:shadow-md"
+            style={{ background: "#fff", border: "1px solid #E2E8F0" }}
+          >
+            <div className="font-body text-[0.6875rem] uppercase tracking-[0.12em] font-semibold mb-2" style={{ color: SAT.muted }}>
+              2025 · Team of 3
+            </div>
+            <div className="font-heading text-[1.25rem] font-medium mb-2" style={{ color: SAT.dark }}>
+              Building PrepMate
+            </div>
+            <p className="font-body text-[0.9375rem] leading-[1.7] mb-3" style={{ color: SAT.subtleText }}>
+              Research through tested prototype. Task completion rose from about half to nearly all,
+              and students moved 38% faster.
+            </p>
+            <span className="font-body text-[0.875rem] font-medium" style={{ color: SAT.subtleText }}>
+              Read the full process →
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div id="process" className="px-6 md:px-14 max-w-[1200px] mx-auto scroll-mt-24">
         <Divider />
 
         {/* ── Phase 01 ── */}
@@ -899,6 +953,8 @@ export default function SATPage() {
         </div>
 
         {/* 2b · The screens, one at a time */}
+        <PrepMateControlScale />
+
         <H3>The six screens</H3>
         <Sm className="max-w-[820px]">
           Each screen puts one AI signal into the interface, and each one is shown against the 2025

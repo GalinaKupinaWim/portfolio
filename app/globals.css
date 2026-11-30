@@ -880,7 +880,10 @@
 }
 
 /* ── the control strip ── */
-.pm-scale { margin-top: 40px; padding-top: 26px; border-top: 1px solid #e2e8f0; }
+.pm-scale {
+  margin: 8px 0 28px; padding-top: 26px; border-top: 1px solid #e2e8f0;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+}
 .pm-scale-ends {
   display: flex; justify-content: space-between;
   font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
@@ -890,7 +893,7 @@
   position: relative; margin-top: 10px; height: 8px; border-radius: 4px;
   background: linear-gradient(to right, #bfdbfe, #1e40af);
   transform-origin: left center;
-  animation: pm-bar-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.4s both;
+  animation: pm-bar-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 .pm-scale-stops {
   margin-top: 10px; display: flex; justify-content: space-between; gap: 8px;
