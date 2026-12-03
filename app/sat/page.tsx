@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import CaseStudyNav from "@/components/CaseStudyNav";
 import PrepMateHero, { type HeroLabels } from "@/components/PrepMateHero";
 import PrepMateFlowDemo from "@/components/PrepMateFlowDemo";
-import PrepMateControlScale from "@/components/PrepMateControlScale";
+import PrepMateDesignSystem from "@/components/PrepMateDesignSystem";
 
 /* Which hero label treatment to show. Change this one word and save:
    "note" — quiet grey margin note, hairline leader
@@ -42,9 +42,9 @@ function PageSub({ children }: { children: React.ReactNode }) {
     </p>
   );
 }
-function H2({ children, white }: { children: React.ReactNode; white?: boolean }) {
+function H2({ children, white, className = "mt-10 mb-4" }: { children: React.ReactNode; white?: boolean; className?: string }) {
   return (
-    <h2 className={`font-heading font-bold mt-10 mb-4 tracking-tight ${white ? "text-white" : "text-[#0F172A]"}`}
+    <h2 className={`font-heading font-bold tracking-tight ${className} ${white ? "text-white" : "text-[#0F172A]"}`}
       style={{ fontSize: "clamp(1.3rem,2.2vw,1.75rem)", letterSpacing: "-0.025em" }}>
       {children}
     </h2>
@@ -100,14 +100,6 @@ function PhaseBadge({ label }: { label: string }) {
         {label}
       </span>
     </div>
-  );
-}
-function PillLight({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-block font-body text-[0.8125rem] font-medium px-4 py-1.5 rounded-full mb-6"
-      style={{ background: SAT.brandLight, color: SAT.brand, border: `1px solid ${SAT.brandBorder}` }}>
-      {children}
-    </span>
   );
 }
 function Divider() {
@@ -240,7 +232,7 @@ export default function SATPage() {
 
       {/* ── Meta ── */}
       <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 border-b border-[#E2E8F0] mt-10 mb-2">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 border-y border-[#E2E8F0] mt-10 mb-2">
           <div><InfoLabel>Role</InfoLabel><InfoVal>UX Researcher<br/>UX/UI Designer<br/>Front-End (HTML/CSS)</InfoVal></div>
           <div><InfoLabel>Timeline</InfoLabel><InfoVal>March – May 2025<a href="#ai-layer" className="block mt-2 w-fit no-underline border-b border-dashed hover:opacity-70 transition-opacity" style={{ color: SAT.brand, borderColor: SAT.brandBorder }}>AI Strategy · Feb. 2026</a></InfoVal></div>
           <div><InfoLabel>Team</InfoLabel><InfoVal>Galina Kupina<br/>Daniel Opoku<br/>Alen Ghavami<span className="block mt-2 italic" style={{ color: SAT.muted }}>AI layer (2026): solo</span></InfoVal></div>
@@ -302,8 +294,9 @@ export default function SATPage() {
               The AI layer
             </div>
             <p className="font-body text-[0.9375rem] leading-[1.7] mb-3" style={{ color: SAT.subtleText }}>
-              Six screens and a control model deciding how far the coach acts on its own, and how
-              the student takes it back.
+              How much should an AI decide for a student? Six screens working that out, where trust
+              comes from the coach showing its reasoning and the student always being able to
+              overrule it.
             </p>
             <span className="font-body text-[0.875rem] font-medium" style={{ color: SAT.brand }}>
               Read this first →
@@ -322,8 +315,9 @@ export default function SATPage() {
               Building PrepMate
             </div>
             <p className="font-body text-[0.9375rem] leading-[1.7] mb-3" style={{ color: SAT.subtleText }}>
-              Research through tested prototype. Task completion rose from about half to nearly all,
-              and students moved 38% faster.
+              From research to the product: understanding student needs, designing solutions,
+              testing ideas. Task completion rose from about half to nearly all, and students moved
+              38% faster.
             </p>
             <span className="font-body text-[0.875rem] font-medium" style={{ color: SAT.subtleText }}>
               Read the full process →
@@ -332,380 +326,35 @@ export default function SATPage() {
         </div>
       </div>
 
-      <div id="process" className="px-6 md:px-14 max-w-[1200px] mx-auto scroll-mt-24">
-        <Divider />
-
-        {/* ── Phase 01 ── */}
-        <PhaseBadge label="Phase 01" />
-        <H2>User Research</H2>
-        <Body className="max-w-3xl">
-          We started the way every meaningful design starts: by listening. Before sketching a
-          single screen, we wanted to understand what SAT prep actually feels like for the people
-          living through it.
-        </Body>
-
-        <H3>Research Methods</H3>
-        <Body>A mix of methods, each one shedding light on a different part of the experience:</Body>
-        <div className="mt-3 space-y-0.5">
-          <Bullet>Moderated user interviews with high school and college students</Bullet>
-          <Bullet>Persona development based on research findings</Bullet>
-          <Bullet>Context scenarios to explore real-life usage situations</Bullet>
-          <Bullet>User journey mapping to visualize the SAT preparation experience</Bullet>
+      {/* ── Part 1 · the 2026 AI layer ──
+          This runs before the 2025 process deliberately. It is the solo work
+          and the reason most readers are here, and a reader going in
+          chronological order could drop out before reaching it. The 2025
+          build follows as Part 2, for anyone who wants the foundation. */}
+      <div id="ai-layer" className="px-6 md:px-14 max-w-[1200px] mx-auto pt-16 scroll-mt-24">
+        <div className="flex flex-wrap items-baseline gap-3 mb-1">
+          <span className="font-body text-[0.6875rem] uppercase tracking-[0.14em] font-semibold" style={{ color: SAT.brand }}>
+            Part 1
+          </span>
+          <span className="font-body text-[0.6875rem] uppercase tracking-[0.14em]" style={{ color: SAT.muted }}>
+            2026 · Solo
+          </span>
         </div>
-
-        <H3>Interview Insights</H3>
-        <Body className="max-w-3xl">
-          We interviewed <strong>five students</strong> at various stages of their SAT journey.
-          Some are still in high school, while others are in college reflecting on their
-          experiences. All five interviews were conducted over Zoom, using a shared discussion
-          guide. We then synthesized their responses to identify recurring themes.
-        </Body>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-          {[
-            { icon: icons.zap,    title: "Overwhelm",           text: "Every student we talked to felt buried by the sheer amount of material. \"Where do I even start?\" came up again and again." },
-            { icon: icons.target, title: "Need for Focus",      text: "Students didn't want to relearn what they already knew. They wanted help pinpointing the gaps and going straight to those." },
-            { icon: icons.trend,  title: "Progress Visibility", text: "Four out of five said seeing real progress, even small wins, was what kept them coming back to study." },
-            { icon: icons.clock,  title: "Time Constraints",    text: "Long study sessions weren't realistic. Most needed something they could fit into 20 minutes between school, work, and life." },
-            { icon: icons.chat,   title: "Feedback Gap",        text: "A wrong answer with no explanation felt like a dead end. Students cared less about the score and more about understanding why." },
-            { icon: icons.dollar, title: "Cost Barrier",        text: "For three out of five, a tutor was out of reach on cost. Books were the affordable fallback, but when they got stuck, there was no one to explain why." },
-          ].map(({ icon, title, text }) => (
-            <CardBlue key={title}>
-              <div className="mb-3 w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: SAT.brandLight, color: SAT.brandMid, border: `1px solid ${SAT.brandBorder}` }}>
-                {icon}
-              </div>
-              <H4 className="text-[#0F172A]">{title}</H4>
-              <Sm>{text}</Sm>
-            </CardBlue>
-          ))}
-        </div>
-
-        {/* ── Persona ── */}
-        <H3>User Persona</H3>
-        <div className="mt-4 rounded-2xl overflow-hidden border border-[#E2E8F0]">
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="p-8 border-r border-[#E2E8F0]">
-              <div className="flex items-center gap-5 mb-6">
-                <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 relative">
-                  <Image src="/images/sarah-persona-v2.png" alt="Sarah" fill sizes="64px" className="object-cover" />
-                </div>
-                <div>
-                  <div className="font-heading font-bold text-[#0F172A]" style={{ fontSize: "1.0625rem" }}>Sarah Martinez</div>
-                  <Sm>High School Junior · Age 16</Sm>
-                </div>
-              </div>
-              <div className="mb-5">
-                <InfoLabel>Background</InfoLabel>
-                <Sm>A high school student preparing for the SAT, juggling classes, family expectations, and the quiet pressure of figuring out where to apply next.</Sm>
-              </div>
-              <InfoLabel>Goals</InfoLabel>
-              <Bullet>Hit a target score for her college list</Bullet>
-              <Bullet>Build confidence and lower test-day anxiety</Bullet>
-              <Bullet>Stay consistent and motivated</Bullet>
-            </div>
-            <div className="p-8">
-              <InfoLabel>Frustrations</InfoLabel>
-              <div className="mb-6">
-                <Bullet>Traditional test prep either too slow or too fast</Bullet>
-                <Bullet>Confused about where to start</Bullet>
-                <Bullet>Lack of progress tracking</Bullet>
-              </div>
-              <div className="p-5 rounded-xl relative" style={{ background: SAT.brandLight, borderLeft: `3px solid ${SAT.brandMid}` }}>
-                <div className="font-heading font-bold mb-2" style={{ fontSize: "2.5rem", color: SAT.brandBorder, lineHeight: 1 }}>&ldquo;</div>
-                <Body className="italic" style={{ color: SAT.bodyText } as React.CSSProperties}>
-                  There&apos;s so much to study. I don&apos;t even know where to start and what to actually focus on.
-                </Body>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Context Scenario ── */}
-        <H3>Context Scenario</H3>
-        <Body className="mb-4 max-w-3xl">We mapped Sarah&apos;s journey with PrepMate as one continuous story, from the overwhelm of too many books and no clear place to start, to finding the app, getting a personalized dashboard and instant feedback, and slowly building the confidence to walk into test day ready.</Body>
-        <Image src="/images/sat-context-storyboard.png" alt="Context Scenario" width={1536} height={1024}
-          className="w-full h-auto rounded-xl border border-[#E2E8F0]" />
-
-        {/* ── Journey Map ── */}
-        <H3>Journey Map</H3>
-        <Sm className="mb-5">Walking through Sarah&apos;s journey from her first practice question to test day surfaced the exact moments where students lose momentum, lose confidence, or just lose interest, and those moments became our design targets.</Sm>
-        <div className="p-6 rounded-2xl" style={{ background: SAT.brandLight }}>
-          <Image src="/images/sat-journey-map-v2.jpg" alt="Journey Map" width={1366} height={994} className="w-full rounded-xl" />
-        </div>
-
-        {/* ── Stats ── */}
-        <H3>Research & Statistics</H3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-          <CardWhite>
-            <StatNum>43%</StatNum>
-            <Sm>Per the College Board, fewer than half of students meet college-readiness benchmarks. The other 57% need more than a study guide can offer.</Sm>
-          </CardWhite>
-          <CardWhite>
-            <StatNum>1150 vs 950</StatNum>
-            <Sm>The score gap between wealthier and lower-income students is real and persistent. PrepMate exists, in part, to chip away at it.</Sm>
-          </CardWhite>
-        </div>
-
-        <Divider />
-
-        {/* ── Phase 02 ── */}
-        <PhaseBadge label="Phase 02" />
-        <H2>Define & Vision</H2>
-        <Body className="max-w-3xl">
-          After our research, we took a step back to look at what we&apos;d learned. A few clear
-          patterns emerged, helping us better define the problem, shape our vision, and set goals
-          for the design.
-        </Body>
-
-        <H3>Project Vision</H3>
-        <CardBlue className="mt-4">
-          <Sm className="mb-4">We believe smarter personalization can change what SAT prep feels like, by:</Sm>
-          <Bullet>Building study plans around the student, not the other way around</Bullet>
-          <Bullet>Adjusting difficulty in the moment, based on how the student is actually doing</Bullet>
-          <Bullet>Giving feedback that meets each learner&apos;s style and pace</Bullet>
-        </CardBlue>
-
-        <H3>Problem Statement</H3>
-        <div className="mt-4 p-6 rounded-xl flex flex-col gap-4" style={{ borderLeft: `3px solid ${SAT.brandMid}`, background: "#FAFBFF" }}>
-          <Body>An AI-powered SAT prep platform that adapts to who the student actually is, instead of forcing the student to adapt to the platform.</Body>
-          <Body>The tools available today don&apos;t do that, and the cost is real: students disengage, scores drop, and many give up before test day.</Body>
-        </div>
-
-        <Divider />
-
+        <H2 className="mt-2 mb-0">The AI layer</H2>
       </div>
 
-      {/* ── Design Goals — light blue section ── */}
-      <section style={{ background: SAT.brandLight }} className="py-20">
-        <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
-          <H2>Design Goals</H2>
-          <Body className="mb-10 max-w-2xl">
-            Four goals fell out of the research, each one a direct response to something we kept
-            hearing from students. They became the guardrails for every design decision that followed.
-          </Body>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {[
-              { n: "01", title: "Personalized Study Plans",  desc: "The AI looks at where each student is strong, where they're shaky, and quietly builds a path that grows with them." },
-              { n: "02", title: "Adaptive Difficulty",       desc: "Questions get easier or harder as the student goes, keeping the work challenging but never crushing." },
-              { n: "03", title: "Real-Time Feedback",        desc: "Feedback shows up the moment a student needs it, with the kind of explanation a good teacher would give, in plain language." },
-              { n: "04", title: "Progress Tracking",         desc: "A clear dashboard shows what's clicking and what still needs work, so progress feels real instead of imagined." },
-            ].map(({ n, title, desc }) => (
-              <div
-                key={n}
-                className="bg-white rounded-2xl p-7 border relative overflow-hidden"
-                style={{ borderColor: SAT.brandBorder }}
-              >
-                <div className="absolute top-0 left-0 h-1 w-full" style={{ background: SAT.brand }} />
-                <span
-                  className="font-heading font-bold block mb-3"
-                  style={{ fontSize: "2rem", color: SAT.brand, lineHeight: 1, letterSpacing: "-0.02em" }}
-                >
-                  {n}
-                </span>
-                <H4 className="text-[#0F172A] mb-2">{title}</H4>
-                <Sm>{desc}</Sm>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="px-6 md:px-14 pt-16 max-w-[1200px] mx-auto">
-        <Divider />
-
-        {/* ── Phase 03 ── */}
-        <PhaseBadge label="Phase 03" />
-        <H2>Design & Ideation</H2>
-        <Body className="max-w-3xl">
-          Once we had a clear problem and a set of goals, the fun part started. We sketched,
-          wireframed, and traced flows on paper, trying ideas quickly so we could throw out the
-          ones that didn&apos;t hold up.
-        </Body>
-
-        <H3>Initial Sketches & Wireframes</H3>
-        <Image src="/images/sat-sketches.jpg" alt="Sketches" width={1200} height={700}
-          className="w-full mt-4 rounded-xl border border-[#E2E8F0]" />
-
-        <H3>Task Flows</H3>
-        <Body className="mb-4 max-w-3xl">
-          Mapping the flows step by step, from onboarding all the way to reviewing a score
-          report, helped us catch dead ends and awkward jumps before they ever made it into a
-          screen.
-        </Body>
-        <Image src="/images/sat-task-flows.jpg" alt="Task Flows" width={1200} height={700}
-          className="w-full rounded-xl" />
-
-        <Divider />
-
-        {/* ── Phase 04 ── */}
-        <PhaseBadge label="Phase 04" />
-        <H2>Prototyping & Testing</H2>
-        <Body className="max-w-3xl">
-          With the structure in place, we built mid-fidelity prototypes that we could put in
-          front of real students. The goal wasn&apos;t a polished demo, it was a chance to find
-          out what didn&apos;t work yet.
-        </Body>
-
-        <H3>Mid-Fidelity Prototype</H3>
-        <Image src="/images/sat-midfi.jpg" alt="Mid-Fidelity Prototype" width={1200} height={700}
-          className="w-full mt-4 rounded-xl" />
-        <Body className="mt-5 max-w-3xl">
-          The prototype covered the moments that matter most: onboarding, the learning-style
-          check, practice sessions, the score report, and the dashboard that ties it all together.
-        </Body>
-
-        <H3>Usability Test Insights</H3>
-        <Body className="max-w-3xl">We ran moderated sessions with four students and the feedback was honest, useful, and exactly what we needed to hear.</Body>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <CardWhite>
-            <H4 className="text-[#0F172A] mb-3">Key Findings</H4>
-            <Bullet><><strong>Home Page Confusion:</strong> Students opened the app and weren&apos;t sure where to go first. The starting point wasn&apos;t obvious.</></Bullet>
-            <Bullet><><strong>Button Inconsistency:</strong> Different labels and styles for similar actions left people second-guessing themselves.</></Bullet>
-            <Bullet><><strong>Data Overload:</strong> The dashboard tried to say everything at once, and students tuned it out.</></Bullet>
-          </CardWhite>
-          <CardWhite>
-            <H4 className="text-[#0F172A] mb-3">Recommendations</H4>
-            <Bullet><><strong>Clearer Navigation:</strong> A redesigned home page with one obvious next step.</></Bullet>
-            <Bullet><><strong>Consistent Buttons:</strong> One label, one style, one expectation across the app.</></Bullet>
-            <Bullet><><strong>Simplified Data:</strong> Show what matters first, let the rest reveal itself when needed.</></Bullet>
-            <Bullet><><strong>Motivating Elements:</strong> Small visual cues for progress, so studying feels like it&apos;s adding up to something.</></Bullet>
-          </CardWhite>
-        </div>
-
-        <H3>Issue Prioritization Matrix</H3>
-        <Sm className="mt-1 mb-5">
-          Not every issue needed fixing at once. We sorted them by how much they hurt the
-          experience (impact) and how often they showed up (frequency), so we knew where to
-          spend our energy.
-        </Sm>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl p-6 bg-[#FEF2F2] border-2 border-[#FCA5A5]">
-            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#DC2626] mb-2 font-body font-semibold">Critical Priority</div>
-            <H4 className="text-[#7F1D1D]">High Impact + High Frequency</H4>
-            <Bullet>Navigation clarity issues</Bullet>
-            <Bullet>Home page intuitiveness problems</Bullet>
-          </div>
-          <div className="rounded-xl p-6 bg-[#FFF7ED] border-2 border-[#FDBA74]">
-            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#EA580C] mb-2 font-body font-semibold">High Priority</div>
-            <H4 className="text-[#7C2D12]">High Impact + Low Frequency</H4>
-            <Bullet>Consistency principles</Bullet>
-            <Bullet>Feedback mechanisms</Bullet>
-          </div>
-          <div className="rounded-xl p-6 bg-[#FEFCE8] border-2 border-[#FDE047]">
-            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#CA8A04] mb-2 font-body font-semibold">Medium Priority</div>
-            <H4 className="text-[#713F12]">Low Impact + High Frequency</H4>
-            <Bullet>Visual hierarchy refinements</Bullet>
-            <Bullet>Minor UI inconsistencies</Bullet>
-          </div>
-          <div className="rounded-xl p-6 bg-[#F0FDF4] border-2 border-[#86EFAC]">
-            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#16A34A] mb-2 font-body font-semibold">Low Priority</div>
-            <H4 className="text-[#14532D]">Low Impact + Low Frequency</H4>
-            <Bullet>Edge case scenarios</Bullet>
-            <Bullet>Nice-to-have features</Bullet>
-          </div>
-        </div>
-
-        <Divider />
-
-        {/* ── Phase 05 ── */}
-        <PhaseBadge label="Phase 05" />
-        <H2>Design Iterations</H2>
-        <Body className="max-w-3xl">
-          With the feedback sorted and the worst friction points named, we went back to the
-          screens. Each iteration was a small step closer to a product that felt clear, calm,
-          and trustworthy, and along the way, a design system started to take shape.
-        </Body>
-        <div className="flex flex-col gap-4 mt-5">
-          {["sat-iteration1.png","sat-iteration2.png","sat-iteration3.png","sat-iteration4.png"].map((img, i) => (
-            <div key={img} className="border border-[#E2E8F0] rounded-xl overflow-hidden">
-              <Image
-                src={`/images/${img}`}
-                alt={`Iteration ${i + 1}`}
-                width={1200}
-                height={700}
-                className="w-full block"
-                style={img === "sat-iteration2.png" ? { marginBottom: "-18px" } : undefined}
-              />
-            </div>
-          ))}
-        </div>
-
-        <H3>Design System</H3>
-        <Body className="mb-4 max-w-3xl">
-          We pulled the recurring pieces, colors, type, components, and interaction patterns,
-          into a single, documented system. Once it was in place, the design moved faster and
-          stayed quieter, the way good systems do.
-        </Body>
-        <Image src="/images/sat-design-system.png" alt="Design System" width={1200} height={700}
-          className="w-full rounded-xl border border-[#E2E8F0]" />
-
-        <Divider />
-
-      </div>
-
-      {/* ── Impact — blue-tinted ── */}
-      <section className="py-20" style={{ background: SAT.brandLight }}>
-        <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
-          <H2>Impact & Results</H2>
-          <Body className="max-w-2xl mb-10">
-            The design changes weren&apos;t just abstract improvements, they showed up clearly in
-            how students used the product. A few of the numbers we&apos;re most proud of:
-          </Body>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {[
-              { num: "Half → Nearly all", title: "Task Completion",  desc: "Across the test tasks, completion climbed from about half to nearly all in round two, once the key screens were redesigned." },
-              { num: "100%",      title: "Dashboard Clarity",      desc: "After simplifying what the dashboard tried to say, all four testers told us it finally made sense at a glance." },
-              { num: "38% Faster", title: "Task Efficiency",       desc: "Students moved through the same tasks 38% faster in round two, the kind of speed-up that comes from removing friction, not adding shortcuts." },
-              { num: "5 → 0",    title: "Design Consistency",      desc: "The design system erased the button inconsistencies we found in testing, and they didn't come back." },
-            ].map(({ num, title, desc }) => (
-              <CardWhite key={title}>
-                <StatNum>{num}</StatNum>
-                <H4 className="text-[#0F172A] mb-2">{title}</H4>
-                <Sm>{desc}</Sm>
-              </CardWhite>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div id="ai-layer" className="px-6 md:px-14 pt-16 max-w-[1200px] mx-auto scroll-mt-24">
+      <div className="px-6 md:px-14 pt-6 max-w-[1200px] mx-auto">
 
         {/* ── AI Adaptive Engine ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-6 lg:gap-10 items-start">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <PhaseBadge label="Phase 06" />
-              <PillLight>AI Strategy · Solo · 2026</PillLight>
-            </div>
-            <PrepMateFlowDemo />
-            <Body className="max-w-3xl">
-              This part came later. After completing Stanford&apos;s <strong>UI/UX Design for AI
-              Products</strong> program, I returned to PrepMate to put my new knowledge into practice,
-              rethinking the adaptive AI behind the product and how its intelligence should surface for
-              students.
-            </Body>
-          </div>
-
-          {/* Sidenote, not part of the flow: this phase is deep-linkable, so people
-              arrive here without having read Phases 01–05. */}
-          <aside className="rounded-xl bg-white p-4 lg:mt-1" style={{ border: `1px solid ${SAT.brandBorder}` }}>
-            <div className="font-body text-[0.6875rem] uppercase tracking-[0.12em] font-semibold mb-2" style={{ color: SAT.muted }}>
-              New here?
-            </div>
-            <p className="font-body text-[0.8125rem] leading-[1.6] mb-3" style={{ color: SAT.subtleText }}>
-              <strong style={{ color: "#0F172A" }}>PrepMate</strong> is an AI-powered SAT prep platform
-              (EdTech). Phases 01–05 cover the 2025 team redesign; this phase is the 2026 AI layer.
-            </p>
-            <a
-              href="#overview"
-              className="font-body text-[0.8125rem] font-medium no-underline hover:opacity-70 transition-opacity"
-              style={{ color: SAT.brand }}
-            >
-              Start from the top ↑
-            </a>
-          </aside>
-        </div>
+        {/* The intro reads before the demo: it says what this part is, then
+            shows it. The two-column grid went with the sidenote it held. */}
+        <Body className="max-w-3xl mt-0">
+          After completing Stanford&apos;s <strong>UI/UX Design for AI
+          Products</strong> program, I returned to PrepMate to put my new knowledge into practice,
+          rethinking the adaptive AI behind the product and how its intelligence should surface for
+          students.
+        </Body>
+        <PrepMateFlowDemo />
         <H2>The AI Adaptive Engine</H2>
         <Body className="max-w-3xl">
           Under the hood, PrepMate runs on a single adaptive engine, but it&apos;s really four
@@ -831,7 +480,7 @@ export default function SATPage() {
 
       </div>
 
-      {/* ── Phase 06, continued · AI layer ── */}
+      {/* ── Part 1, continued · the screens ── */}
       <section className="px-6 md:px-14 pt-14 pb-20 max-w-[1200px] mx-auto">
 
         <H2>AI layer: from strategy to screens</H2>
@@ -953,8 +602,6 @@ export default function SATPage() {
         </div>
 
         {/* 2b · The screens, one at a time */}
-        <PrepMateControlScale />
-
         <H3>The six screens</H3>
         <Sm className="max-w-[820px]">
           Each screen puts one AI signal into the interface, and each one is shown against the 2025
@@ -1330,6 +977,369 @@ export default function SATPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* ── Part 2 · the 2025 build ── */}
+      <div className="px-6 md:px-14 max-w-[1200px] mx-auto pt-20">
+        <div className="flex flex-wrap items-baseline gap-3 mb-1">
+          <span className="font-body text-[0.6875rem] uppercase tracking-[0.14em] font-semibold" style={{ color: SAT.muted }}>
+            Part 2
+          </span>
+          <span className="font-body text-[0.6875rem] uppercase tracking-[0.14em]" style={{ color: SAT.muted }}>
+            2025 · Team of 3
+          </span>
+        </div>
+        <H2 className="mt-2 mb-4">Building PrepMate</H2>
+        <Body className="max-w-3xl">
+          How the product the AI layer sits on was researched, designed and tested — the full
+          process, from interviews to a prototype students could use.
+        </Body>
+      </div>
+
+      <div id="process" className="px-6 md:px-14 max-w-[1200px] mx-auto scroll-mt-24">
+        <Divider />
+
+        {/* ── Phase 01 ── */}
+        <PhaseBadge label="Phase 01" />
+        <H2>User Research</H2>
+        <Body className="max-w-3xl">
+          We started the way every meaningful design starts: by listening. Before sketching a
+          single screen, we wanted to understand what SAT prep actually feels like for the people
+          living through it.
+        </Body>
+
+        <H3>Research Methods</H3>
+        <Body>A mix of methods, each one shedding light on a different part of the experience:</Body>
+        <div className="mt-3 space-y-0.5">
+          <Bullet>Moderated user interviews with high school and college students</Bullet>
+          <Bullet>Persona development based on research findings</Bullet>
+          <Bullet>Context scenarios to explore real-life usage situations</Bullet>
+          <Bullet>User journey mapping to visualize the SAT preparation experience</Bullet>
+        </div>
+
+        <H3>Interview Insights</H3>
+        <Body className="max-w-3xl">
+          We interviewed <strong>five students</strong> at various stages of their SAT journey.
+          Some are still in high school, while others are in college reflecting on their
+          experiences. All five interviews were conducted over Zoom, using a shared discussion
+          guide. We then synthesized their responses to identify recurring themes.
+        </Body>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+          {[
+            { icon: icons.zap,    title: "Overwhelm",           text: "Every student we talked to felt buried by the sheer amount of material. \"Where do I even start?\" came up again and again." },
+            { icon: icons.target, title: "Need for Focus",      text: "Students didn't want to relearn what they already knew. They wanted help pinpointing the gaps and going straight to those." },
+            { icon: icons.trend,  title: "Progress Visibility", text: "Four out of five said seeing real progress, even small wins, was what kept them coming back to study." },
+            { icon: icons.clock,  title: "Time Constraints",    text: "Long study sessions weren't realistic. Most needed something they could fit into 20 minutes between school, work, and life." },
+            { icon: icons.chat,   title: "Feedback Gap",        text: "A wrong answer with no explanation felt like a dead end. Students cared less about the score and more about understanding why." },
+            { icon: icons.dollar, title: "Cost Barrier",        text: "For three out of five, a tutor was out of reach on cost. Books were the affordable fallback, but when they got stuck, there was no one to explain why." },
+          ].map(({ icon, title, text }) => (
+            <CardBlue key={title}>
+              <div className="mb-3 w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: SAT.brandLight, color: SAT.brandMid, border: `1px solid ${SAT.brandBorder}` }}>
+                {icon}
+              </div>
+              <H4 className="text-[#0F172A]">{title}</H4>
+              <Sm>{text}</Sm>
+            </CardBlue>
+          ))}
+        </div>
+
+        {/* ── Persona ── */}
+        <H3>User Persona</H3>
+        <div className="mt-4 rounded-2xl overflow-hidden border border-[#E2E8F0]">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="p-8 border-r border-[#E2E8F0]">
+              <div className="flex items-center gap-5 mb-6">
+                <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 relative">
+                  <Image src="/images/sarah-persona-v2.png" alt="Sarah" fill sizes="64px" className="object-cover" />
+                </div>
+                <div>
+                  <div className="font-heading font-bold text-[#0F172A]" style={{ fontSize: "1.0625rem" }}>Sarah Martinez</div>
+                  <Sm>High School Junior · Age 16</Sm>
+                </div>
+              </div>
+              <div className="mb-5">
+                <InfoLabel>Background</InfoLabel>
+                <Sm>A high school student preparing for the SAT, juggling classes, family expectations, and the quiet pressure of figuring out where to apply next.</Sm>
+              </div>
+              <InfoLabel>Goals</InfoLabel>
+              <Bullet>Hit a target score for her college list</Bullet>
+              <Bullet>Build confidence and lower test-day anxiety</Bullet>
+              <Bullet>Stay consistent and motivated</Bullet>
+            </div>
+            <div className="p-8">
+              <InfoLabel>Frustrations</InfoLabel>
+              <div className="mb-6">
+                <Bullet>Traditional test prep either too slow or too fast</Bullet>
+                <Bullet>Confused about where to start</Bullet>
+                <Bullet>Lack of progress tracking</Bullet>
+              </div>
+              <div className="p-5 rounded-xl relative" style={{ background: SAT.brandLight, borderLeft: `3px solid ${SAT.brandMid}` }}>
+                <div className="font-heading font-bold mb-2" style={{ fontSize: "2.5rem", color: SAT.brandBorder, lineHeight: 1 }}>&ldquo;</div>
+                <Body className="italic" style={{ color: SAT.bodyText } as React.CSSProperties}>
+                  There&apos;s so much to study. I don&apos;t even know where to start and what to actually focus on.
+                </Body>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Context Scenario ── */}
+        <H3>Context Scenario</H3>
+        <Body className="mb-4 max-w-3xl">We mapped Sarah&apos;s journey with PrepMate as one continuous story, from the overwhelm of too many books and no clear place to start, to finding the app, getting a personalized dashboard and instant feedback, and slowly building the confidence to walk into test day ready.</Body>
+        <Image src="/images/sat-context-storyboard.png" alt="Context Scenario" width={1536} height={1024}
+          className="w-full h-auto rounded-xl border border-[#E2E8F0]" />
+
+        {/* ── Journey Map ── */}
+        <H3>Journey Map</H3>
+        <Sm className="mb-5">Walking through Sarah&apos;s journey from her first practice question to test day surfaced the exact moments where students lose momentum, lose confidence, or just lose interest, and those moments became our design targets.</Sm>
+        <div className="p-6 rounded-2xl" style={{ background: SAT.brandLight }}>
+          <Image src="/images/sat-journey-map-v2.jpg" alt="Journey Map" width={1366} height={994} className="w-full rounded-xl" />
+        </div>
+
+        {/* ── Stats ── */}
+        <H3>Research & Statistics</H3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+          <CardWhite>
+            <StatNum>43%</StatNum>
+            <Sm>Per the College Board, fewer than half of students meet college-readiness benchmarks. The other 57% need more than a study guide can offer.</Sm>
+          </CardWhite>
+          <CardWhite>
+            <StatNum>1150 vs 950</StatNum>
+            <Sm>The score gap between wealthier and lower-income students is real and persistent. PrepMate exists, in part, to chip away at it.</Sm>
+          </CardWhite>
+        </div>
+
+        <Divider />
+
+        {/* ── Phase 02 ── */}
+        <PhaseBadge label="Phase 02" />
+        <H2>Define & Vision</H2>
+        <Body className="max-w-3xl">
+          After our research, we took a step back to look at what we&apos;d learned. A few clear
+          patterns emerged, helping us better define the problem, shape our vision, and set goals
+          for the design.
+        </Body>
+
+        <H3>Project Vision</H3>
+        <CardBlue className="mt-4">
+          <Sm className="mb-4">We believe smarter personalization can change what SAT prep feels like, by:</Sm>
+          <Bullet>Building study plans around the student, not the other way around</Bullet>
+          <Bullet>Adjusting difficulty in the moment, based on how the student is actually doing</Bullet>
+          <Bullet>Giving feedback that meets each learner&apos;s style and pace</Bullet>
+        </CardBlue>
+
+        <H3>Problem Statement</H3>
+        <div className="mt-4 p-6 rounded-xl flex flex-col gap-4" style={{ borderLeft: `3px solid ${SAT.brandMid}`, background: "#FAFBFF" }}>
+          <Body>An AI-powered SAT prep platform that adapts to who the student actually is, instead of forcing the student to adapt to the platform.</Body>
+          <Body>The tools available today don&apos;t do that, and the cost is real: students disengage, scores drop, and many give up before test day.</Body>
+        </div>
+
+        <Divider />
+
+      </div>
+
+      {/* ── Design Goals — light blue section ── */}
+      <section style={{ background: SAT.brandLight }} className="py-20">
+        <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
+          <H2>Design Goals</H2>
+          <Body className="mb-10 max-w-2xl">
+            Four goals fell out of the research, each one a direct response to something we kept
+            hearing from students. They became the guardrails for every design decision that followed.
+          </Body>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[
+              { n: "01", title: "Personalized Study Plans",  desc: "The AI looks at where each student is strong, where they're shaky, and quietly builds a path that grows with them." },
+              { n: "02", title: "Adaptive Difficulty",       desc: "Questions get easier or harder as the student goes, keeping the work challenging but never crushing." },
+              { n: "03", title: "Real-Time Feedback",        desc: "Feedback shows up the moment a student needs it, with the kind of explanation a good teacher would give, in plain language." },
+              { n: "04", title: "Progress Tracking",         desc: "A clear dashboard shows what's clicking and what still needs work, so progress feels real instead of imagined." },
+            ].map(({ n, title, desc }) => (
+              <div
+                key={n}
+                className="bg-white rounded-2xl p-7 border relative overflow-hidden"
+                style={{ borderColor: SAT.brandBorder }}
+              >
+                <div className="absolute top-0 left-0 h-1 w-full" style={{ background: SAT.brand }} />
+                <span
+                  className="font-heading font-bold block mb-3"
+                  style={{ fontSize: "2rem", color: SAT.brand, lineHeight: 1, letterSpacing: "-0.02em" }}
+                >
+                  {n}
+                </span>
+                <H4 className="text-[#0F172A] mb-2">{title}</H4>
+                <Sm>{desc}</Sm>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="px-6 md:px-14 pt-16 max-w-[1200px] mx-auto">
+        <Divider />
+
+        {/* ── Phase 03 ── */}
+        <PhaseBadge label="Phase 03" />
+        <H2>Design & Ideation</H2>
+        <Body className="max-w-3xl">
+          Once we had a clear problem and a set of goals, the fun part started. We sketched,
+          wireframed, and traced flows on paper, trying ideas quickly so we could throw out the
+          ones that didn&apos;t hold up.
+        </Body>
+
+        <H3>Initial Sketches & Wireframes</H3>
+        <Image src="/images/sat-sketches.jpg" alt="Sketches" width={1200} height={700}
+          className="w-full mt-4 rounded-xl border border-[#E2E8F0]" />
+
+        <H3>Task Flows</H3>
+        <Body className="mb-4 max-w-3xl">
+          Mapping the flows step by step, from onboarding all the way to reviewing a score
+          report, helped us catch dead ends and awkward jumps before they ever made it into a
+          screen.
+        </Body>
+        <Image src="/images/sat-task-flows.jpg" alt="Task Flows" width={1200} height={700}
+          className="w-full rounded-xl" />
+
+        <Divider />
+
+        {/* ── Phase 04 ── */}
+        <PhaseBadge label="Phase 04" />
+        <H2>Prototyping & Testing</H2>
+        <Body className="max-w-3xl">
+          With the structure in place, we built mid-fidelity prototypes that we could put in
+          front of real students. The goal wasn&apos;t a polished demo, it was a chance to find
+          out what didn&apos;t work yet.
+        </Body>
+
+        <H3>Mid-Fidelity Prototype</H3>
+        <Image src="/images/sat-midfi.jpg" alt="Mid-Fidelity Prototype" width={1200} height={700}
+          className="w-full mt-4 rounded-xl" />
+        <Body className="mt-5 max-w-3xl">
+          The prototype covered the moments that matter most: onboarding, the learning-style
+          check, practice sessions, the score report, and the dashboard that ties it all together.
+        </Body>
+
+        <H3>Usability Test Insights</H3>
+        <Body className="max-w-3xl">We ran moderated sessions with four students and the feedback was honest, useful, and exactly what we needed to hear.</Body>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <CardWhite>
+            <H4 className="text-[#0F172A] mb-3">Key Findings</H4>
+            <Bullet><><strong>Home Page Confusion:</strong> Students opened the app and weren&apos;t sure where to go first. The starting point wasn&apos;t obvious.</></Bullet>
+            <Bullet><><strong>Button Inconsistency:</strong> Different labels and styles for similar actions left people second-guessing themselves.</></Bullet>
+            <Bullet><><strong>Data Overload:</strong> The dashboard tried to say everything at once, and students tuned it out.</></Bullet>
+          </CardWhite>
+          <CardWhite>
+            <H4 className="text-[#0F172A] mb-3">Recommendations</H4>
+            <Bullet><><strong>Clearer Navigation:</strong> A redesigned home page with one obvious next step.</></Bullet>
+            <Bullet><><strong>Consistent Buttons:</strong> One label, one style, one expectation across the app.</></Bullet>
+            <Bullet><><strong>Simplified Data:</strong> Show what matters first, let the rest reveal itself when needed.</></Bullet>
+            <Bullet><><strong>Motivating Elements:</strong> Small visual cues for progress, so studying feels like it&apos;s adding up to something.</></Bullet>
+          </CardWhite>
+        </div>
+
+        <H3>Issue Prioritization Matrix</H3>
+        <Sm className="mt-1 mb-5">
+          Not every issue needed fixing at once. We sorted them by how much they hurt the
+          experience (impact) and how often they showed up (frequency), so we knew where to
+          spend our energy.
+        </Sm>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-xl p-6 bg-[#FEF2F2] border-2 border-[#FCA5A5]">
+            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#DC2626] mb-2 font-body font-semibold">Critical Priority</div>
+            <H4 className="text-[#7F1D1D]">High Impact + High Frequency</H4>
+            <Bullet>Navigation clarity issues</Bullet>
+            <Bullet>Home page intuitiveness problems</Bullet>
+          </div>
+          <div className="rounded-xl p-6 bg-[#FFF7ED] border-2 border-[#FDBA74]">
+            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#EA580C] mb-2 font-body font-semibold">High Priority</div>
+            <H4 className="text-[#7C2D12]">High Impact + Low Frequency</H4>
+            <Bullet>Consistency principles</Bullet>
+            <Bullet>Feedback mechanisms</Bullet>
+          </div>
+          <div className="rounded-xl p-6 bg-[#FEFCE8] border-2 border-[#FDE047]">
+            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#CA8A04] mb-2 font-body font-semibold">Medium Priority</div>
+            <H4 className="text-[#713F12]">Low Impact + High Frequency</H4>
+            <Bullet>Visual hierarchy refinements</Bullet>
+            <Bullet>Minor UI inconsistencies</Bullet>
+          </div>
+          <div className="rounded-xl p-6 bg-[#F0FDF4] border-2 border-[#86EFAC]">
+            <div className="text-[0.6875rem] uppercase tracking-[0.12em] text-[#16A34A] mb-2 font-body font-semibold">Low Priority</div>
+            <H4 className="text-[#14532D]">Low Impact + Low Frequency</H4>
+            <Bullet>Edge case scenarios</Bullet>
+            <Bullet>Nice-to-have features</Bullet>
+          </div>
+        </div>
+
+        <Divider />
+
+        {/* ── Phase 05 ── */}
+        <PhaseBadge label="Phase 05" />
+        <H2>Design Iterations</H2>
+        <Body className="max-w-3xl">
+          With the feedback sorted and the worst friction points named, we went back to the
+          screens. Each iteration was a small step closer to a product that felt clear, calm,
+          and trustworthy, and along the way, a design system started to take shape.
+        </Body>
+        <div className="flex flex-col gap-4 mt-5">
+          {["sat-iteration1.png","sat-iteration2.png","sat-iteration3.png","sat-iteration4.png"].map((img, i) => (
+            <div key={img} className="border border-[#E2E8F0] rounded-xl overflow-hidden">
+              <Image
+                src={`/images/${img}`}
+                alt={`Iteration ${i + 1}`}
+                width={1200}
+                height={700}
+                className="w-full block"
+                style={img === "sat-iteration2.png" ? { marginBottom: "-18px" } : undefined}
+              />
+            </div>
+          ))}
+        </div>
+
+        <H3>Design System</H3>
+        <Body className="mb-4 max-w-3xl">
+          We pulled the recurring pieces, colors, type, components, and interaction patterns,
+          into a single, documented system. Once it was in place, the design moved faster and
+          stayed quieter, the way good systems do.
+        </Body>
+        <PrepMateDesignSystem />
+
+        {/* The sheet itself still carries the components, icons, progress bars
+            and pop-ups the panels above don't reproduce. */}
+        <figure className="m-0 mt-8">
+          <Image src="/images/sat-design-system.png" alt="The full PrepMate design system sheet: colour, typography, buttons, components, icons, progress bars and pop-ups" width={1200} height={700}
+            className="w-full rounded-xl border border-[#E2E8F0]" />
+          <figcaption className="font-body mt-3" style={{ fontSize: "0.8125rem", color: SAT.muted }}>
+            The full sheet, including the components, icons and pop-ups.
+          </figcaption>
+        </figure>
+
+        <Divider />
+
+      </div>
+
+      {/* ── Impact — blue-tinted ── */}
+      <section className="py-20" style={{ background: SAT.brandLight }}>
+        <div className="px-6 md:px-14 max-w-[1200px] mx-auto">
+          <H2>Impact & Results</H2>
+          <Body className="max-w-2xl mb-10">
+            The design changes weren&apos;t just abstract improvements, they showed up clearly in
+            how students used the product. A few of the numbers we&apos;re most proud of:
+          </Body>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[
+              { num: "Half → Nearly all", title: "Task Completion",  desc: "Across the test tasks, completion climbed from about half to nearly all in round two, once the key screens were redesigned." },
+              { num: "100%",      title: "Dashboard Clarity",      desc: "After simplifying what the dashboard tried to say, all four testers told us it finally made sense at a glance." },
+              { num: "38% Faster", title: "Task Efficiency",       desc: "Students moved through the same tasks 38% faster in round two, the kind of speed-up that comes from removing friction, not adding shortcuts." },
+              { num: "5 → 0",    title: "Design Consistency",      desc: "The design system erased the button inconsistencies we found in testing, and they didn't come back." },
+            ].map(({ num, title, desc }) => (
+              <CardWhite key={title}>
+                <StatNum>{num}</StatNum>
+                <H4 className="text-[#0F172A] mb-2">{title}</H4>
+                <Sm>{desc}</Sm>
+              </CardWhite>
+            ))}
+          </div>
         </div>
       </section>
 

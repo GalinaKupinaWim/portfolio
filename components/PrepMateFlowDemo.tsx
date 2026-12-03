@@ -76,7 +76,7 @@ function SelfCheckScreen() {
 /* Screen 2 — Home (states D–F) */
 export default function PrepMateFlowDemo() {
   return (
-    <figure className="cs-flow m-0">
+    <figure className="cs-flow mt-7 mb-0 mx-0">
       {/* Decorative: every screen here is documented in full below. */}
       <div className="cs-phone cs-phone-static" aria-hidden="true">
         <div className="cs-phone-screen">

@@ -750,6 +750,14 @@
   box-sizing: border-box;
   padding: 8px 0 8px 170px;
 }
+/* Nudge the whole assembly right into the slack beside it. The tags move with
+   the frame so the rules keep their 20px reach, and it is gated on width: the
+   stage is only ~330px of content box at 1100px, so a 32px shift there would
+   push the 300px frame out of its column. */
+@media (min-width: 1200px) {
+  .pm-stage { padding-left: 202px; }
+  .pm-stage .pm-tag { left: 32px; }
+}
 /* Each tag now lives INSIDE the row it annotates and is pulled out into the
    left gutter, so it is always vertically centred on its own target rather than
    parked at a guessed offset. 46px = the card's 26px padding + a 20px gap. */
@@ -787,7 +795,7 @@
     position: static; transform: none; width: auto; text-align: left;
     flex: 0 0 100%; margin-bottom: 8px; align-self: flex-start;
   }
-  .pm-stage .cs-phone { --phone-w: 260px; --phone-h: 563px; --s: 0.6359; }
+  .pm-stage .cs-phone { --phone-w: 260px; --phone-h: 521px; --s: 0.6359; }
   .pm-tag-why { order: 1; }
   .pm-stage .cs-phone { order: 2; }
   .pm-tag-act { order: 3; margin: 8px 0 0; }
@@ -833,105 +841,48 @@
 .pm-labels-rule .pm-tag-why .pm-tag-rule { margin: 0 0 8px; }
 .pm-labels-rule .pm-tag-act .pm-tag-rule { margin: 0 0 8px; }
 
-.pm-card {
-  border-radius: 18px; background: #fff; border: 1px solid #d5dce1;
-  box-shadow: 0 18px 44px rgba(14, 42, 51, 0.13);
-  padding: 24px 26px 22px;
-  animation: pm-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.pm-card-label {
-  display: flex; align-items: center; gap: 7px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: #114b5f;
-}
-.pm-card-dot { width: 7px; height: 7px; border-radius: 50%; background: #114b5f; }
-.pm-card-title {
-  margin: 12px 0 0;
-  /* The card is a rendering of the product, not a portfolio heading, so it
-     stays in the UI face rather than the site's display face. */
-  font-family: var(--font-body), Inter, system-ui, sans-serif;
-  font-size: 27px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: #0e2a33;
-}
-.pm-card-meta { margin: 6px 0 0; font-size: 14px; color: #5b6670; }
 
-.pm-why {
-  margin-top: 18px; display: flex; gap: 11px;
-  border-radius: 12px; background: #fdf0d0; padding: 14px 15px;
-}
-.pm-why-badge {
-  flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%;
-  background: #f0c04a; color: #0e2a33; font-size: 13px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-}
-.pm-why-text { margin: 0; font-size: 14.5px; line-height: 1.55; color: #0e2a33; }
-.pm-why-gain { display: block; margin-top: 5px; font-weight: 600; color: #8a5a00; }
 
-.pm-actions { margin-top: 18px; display: flex; gap: 10px; }
-.pm-btn-primary {
-  flex: 1 1 auto; min-height: 46px; display: flex; align-items: center; justify-content: center;
-  border-radius: 10px; background: #114b5f; color: #fff; font-size: 15px; font-weight: 600;
-}
-.pm-btn-swap {
-  flex: 0 0 auto; min-height: 46px; padding: 0 20px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 10px; background: #fff; border: 1.5px solid #114b5f;
-  color: #114b5f; font-size: 15px; font-weight: 600;
-  animation: pm-swap-ring 0.5s ease 1.6s 1 both;
-}
 
 /* ── the control strip ── */
-.pm-scale {
-  margin: 8px 0 28px; padding-top: 26px; border-top: 1px solid #e2e8f0;
-  font-family: var(--font-body), Inter, system-ui, sans-serif;
-}
-.pm-scale-ends {
-  display: flex; justify-content: space-between;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: #64748b;
-}
-.pm-scale-bar {
-  position: relative; margin-top: 10px; height: 8px; border-radius: 4px;
-  background: linear-gradient(to right, #bfdbfe, #1e40af);
-  transform-origin: left center;
-  animation: pm-bar-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-}
-.pm-scale-stops {
-  margin-top: 10px; display: flex; justify-content: space-between; gap: 8px;
-  font-size: 13px; font-weight: 600; color: #0f172a;
-}
-.pm-stop-lit { color: #1e40af; }
-.pm-scale-caption {
-  margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: #475569; max-width: 62ch;
-}
-.pm-scale-link { font-weight: 500; color: #1e40af; text-decoration: none; }
-.pm-scale-link:hover { opacity: 0.7; }
 
-/* ── one beat, 3.2s, once ── */
-@keyframes pm-card-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
-}
+/* The annotation labels fade in once, after the frame has settled. */
 .pm-tag { animation: pm-tag-in 0.6s ease 0.8s both; }
 @keyframes pm-tag-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pm-bar-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes pm-swap-ring {
-  0%   { box-shadow: 0 0 0 0 rgba(17, 75, 95, 0); }
-  45%  { box-shadow: 0 0 0 6px rgba(17, 75, 95, 0.18); }
-  100% { box-shadow: 0 0 0 0 rgba(17, 75, 95, 0); }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .pm-card, .pm-tag, .pm-btn-swap, .pm-scale-bar { animation: none !important; }
+  .pm-tag { animation: none !important; }
 }
 
 /* The flow demo, now at the top of Phase 06 rather than in the hero. */
-.cs-flow { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+/* The caption sits beside the phone, not under it. Below the phone it ran at
+   the same size and colour as the body paragraph that follows, so the two
+   merged into one block of grey text and the caption stopped reading as a
+   caption. There is a lot of empty column either side of a 236px frame. */
+.cs-flow {
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap;
+}
 .cs-phone-static { position: relative; left: auto; top: auto; }
-.cs-flow-caption { color: #475569; max-width: 62ch; text-align: center; }
+.cs-flow-caption {
+  color: #475569; max-width: 30ch; text-align: left;
+  padding-left: 18px; border-left: 2px solid #bfdbfe;
+}
+@media (max-width: 720px) {
+  .cs-flow { flex-direction: column; gap: 20px; }
+  .cs-flow-caption { max-width: 62ch; }
+}
 
 /* The hero shows the same Home screen as a still, and larger — it is the
-   first thing a visitor reads, so the screen's own type has to survive. */
-.pm-stage .cs-phone { --phone-w: 300px; --phone-h: 649px; --s: 0.7385; }
+   first thing a visitor reads, so the screen's own type has to survive.
+
+   The height is cropped to the content rather than to a real device. Home ends
+   at 720pt and the tab bar is 66pt; 14pt between them matches the screen's own
+   top padding, so 800pt fills it. The Phase 06 device ratio would give 862pt
+   and leave dead space above the tabs. 800 x 0.7385 + 12px frame = 603.
+   The three values move together, and so does the screen's content height:
+   every type change shifts it. Re-measure, don't assume. */
+.pm-stage .cs-phone { --phone-w: 300px; --phone-h: 603px; --s: 0.7385; }
 .cs-phone-still .cs-screen-home { animation: none; opacity: 1; }
 
 /* ── the phone ──
@@ -978,10 +929,30 @@
   padding: 14px 22px 0;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  /* Trial: Lexend body, Fraunces headlines (see the three rules below).
+     Poppins is what the 2025 system documents and what the PNG exports show —
+     this pairing is being tried on the live replica first. */
+  font-family: var(--font-lexend), var(--font-poppins), system-ui, sans-serif;
 }
+/* Only the H1-level strings take the serif; the 16-19px bold labels stay in
+   Lexend, where a serif at that size reads as decoration rather than hierarchy.
+
+   No weight override here: these classes declare their own weight further down
+   the file, now 600 to match the documented scale, whose heaviest step is Semi
+   Bold. Only the wght axis is loaded, so optical sizing does not vary. */
+.cs-screen .cs-title,
+.cs-screen .cs-home-hi,
+.cs-screen .cs-card-title {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+/* The greeting was 28px against the card title's 26 — larger and heavier than
+   the thing the screen is actually about. Fraunces at 700 made that inversion
+   obvious. 24/500 fixes the order properly rather than just quietening it:
+   the coach's card is now the biggest and boldest string on the screen. */
+.cs-screen .cs-home-hi { font-weight: 500; }
 .cs-screen-check { animation: cs-show-check 24s infinite; }
-.cs-screen-home  { animation: cs-show-home 24s infinite; padding-bottom: 74px; }
+.cs-screen-home { animation: cs-show-home 24s infinite; padding-bottom: 74px; }
 @keyframes cs-show-check { 0%, 40% { opacity: 1; } 43%, 100% { opacity: 0; } }
 @keyframes cs-show-home  { 0%, 40% { opacity: 0; } 43%, 100% { opacity: 1; } }
 
@@ -996,9 +967,9 @@
 .cs-ico-batt { width: 25px; height: 12px; }
 
 /* ── screen 1: weekly check-in ── */
-.cs-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #5b6670; }
-.cs-title { font-size: 25px; font-weight: 700; line-height: 1.22; color: #0e2a33; margin-top: 8px; }
-.cs-sub { font-size: 13px; color: #5b6670; margin-top: 8px; }
+.cs-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #5b6670; }
+.cs-title { font-size: 25px; font-weight: 600; line-height: 1.22; color: #0e2a33; margin-top: 8px; }
+.cs-sub { font-size: 14px; color: #5b6670; margin-top: 8px; }
 .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .cs-chip {
   position: relative;
@@ -1027,20 +998,20 @@
 .cs-compare-coach { background: #114b5f; border-color: #114b5f; }
 .cs-compare-label { font-size: 12px; color: #5b6670; }
 .cs-compare-coach .cs-compare-label { color: #cfe0e6; }
-.cs-compare-value { font-size: 18px; font-weight: 700; color: #0e2a33; }
+.cs-compare-value { font-size: 18px; font-weight: 600; color: #0e2a33; }
 .cs-compare-coach .cs-compare-value { color: #fff; }
 
 .cs-explain {
   background: #fff; border-radius: 16px; padding: 14px; margin-top: 14px;
   animation: cs-compare-in 24s infinite;
 }
-.cs-explain-title { font-size: 16px; font-weight: 700; color: #0e2a33; }
-.cs-explain-body { font-size: 13px; line-height: 1.45; color: #5b6670; margin-top: 6px; }
+.cs-explain-title { font-size: 16px; font-weight: 600; color: #0e2a33; }
+.cs-explain-body { font-size: 14px; line-height: 1.45; color: #5b6670; margin-top: 6px; }
 
 .cs-choice { display: flex; gap: 10px; margin-top: 16px; animation: cs-compare-in 24s infinite; }
 .cs-btn-coach, .cs-btn-mine {
   position: relative; flex: 1; text-align: center; border-radius: 14px;
-  font-size: 16px; font-weight: 700; padding: 15px 8px;
+  font-size: 16px; font-weight: 600; padding: 15px 8px;
 }
 .cs-btn-coach { background: #f5c344; color: #0e2a33; animation: cs-coach-press 24s infinite; }
 .cs-btn-mine { background: #fff; color: #0e2a33; border: 1px solid #d5dce1; }
@@ -1049,22 +1020,22 @@
   30%       { box-shadow: 0 0 0 7px rgba(17,75,95,0.25); transform: scale(1.03); }
   33%, 100% { box-shadow: 0 0 0 3px rgba(17,75,95,0.3); transform: scale(1); }
 }
-.cs-foot { margin-top: auto; padding-bottom: 18px; text-align: center; font-size: 13px; color: #93a1a9; }
+.cs-foot { margin-top: auto; padding-bottom: 18px; text-align: center; font-size: 14px; color: #93a1a9; }
 
 /* ── screen 2: home ── */
 .cs-home-greet { display: flex; align-items: flex-start; justify-content: space-between; }
-.cs-home-hi { font-size: 28px; font-weight: 700; color: #0e2a33; }
+.cs-home-hi { font-size: 24px; font-weight: 600; color: #0e2a33; }
 .cs-home-meta { font-size: 14px; color: #5b6670; margin-top: 4px; }
 .cs-streak {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 14px; font-weight: 500; color: #7a6a4a; background: #fdf0d0;
   border-radius: 999px; padding: 7px 14px;
 }
-.cs-streak b { font-weight: 700; color: #0e2a33; }
+.cs-streak b { font-weight: 600; color: #0e2a33; }
 .cs-ico-flame { width: 17px; height: 17px; color: #f0a02e; flex-shrink: 0; }
 .cs-card { background: #114b5f; border-radius: 20px; padding: 18px; margin-top: 18px; }
-.cs-card-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #f0c04a; }
-.cs-card-title { font-size: 26px; font-weight: 700; line-height: 1.18; color: #fff; margin-top: 8px; }
+.cs-card-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #f0c04a; }
+.cs-card-title { font-size: 25px; font-weight: 600; line-height: 1.18; color: #fff; margin-top: 8px; }
 .cs-card-meta { font-size: 14px; color: #cfe0e6; margin-top: 8px; }
 .cs-card-why {
   display: flex; gap: 10px;
@@ -1073,18 +1044,18 @@
 }
 .cs-warn {
   flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
-  border: 1.5px solid #f0c04a; color: #f0c04a; font-size: 12px; font-weight: 700;
+  border: 1.5px solid #f0c04a; color: #f0c04a; font-size: 12px; font-weight: 600;
   line-height: 15px; text-align: center;
 }
-.cs-card-gain { display: block; font-size: 14px; font-weight: 700; color: #f0c04a; margin-top: 10px; }
+.cs-card-gain { display: block; font-size: 14px; font-weight: 600; color: #f0c04a; margin-top: 10px; }
 .cs-card-actions { display: flex; gap: 10px; margin-top: 16px; }
 .cs-btn-primary {
-  flex: 1; text-align: center; font-size: 17px; font-weight: 700; color: #0e2a33;
+  flex: 1; text-align: center; font-size: 16px; line-height: 20px; font-weight: 600; color: #0e2a33;
   background: #f5c344; border-radius: 14px; padding: 15px 8px;
 }
 .cs-btn-ghost {
   position: relative;
-  text-align: center; font-size: 17px; font-weight: 600; color: #fff;
+  text-align: center; font-size: 16px; font-weight: 600; color: #fff;
   border: 1.5px solid rgba(255,255,255,0.45); border-radius: 14px; padding: 15px 18px;
   animation: cs-swap-press 24s infinite;
 }
@@ -1095,17 +1066,17 @@
 }
 .cs-score { background: #fff; border-radius: 18px; padding: 16px; margin-top: 18px; }
 .cs-score-row { display: flex; align-items: baseline; justify-content: space-between; }
-.cs-score-label { font-size: 16px; font-weight: 700; color: #0e2a33; }
-.cs-score-val { font-size: 20px; font-weight: 700; color: #0e2a33; }
+.cs-score-label { font-size: 16px; font-weight: 600; color: #0e2a33; }
+.cs-score-val { font-size: 18px; font-weight: 600; color: #0e2a33; }
 /* 1330 is where the student is; 1450 is the projection. Same size and weight
    read them as a range, so the target steps back to regular grey. */
-.cs-score-target { font-size: 17px; font-weight: 400; color: #5b6670; }
+.cs-score-target { font-size: 15px; font-weight: 400; color: #5b6670; }
 .cs-score-bar { height: 7px; border-radius: 999px; background: #e3e9ec; margin-top: 12px; overflow: hidden; }
 .cs-score-bar > span { display: block; width: 62%; height: 100%; background: #114b5f; }
-.cs-score-goal { font-size: 13px; color: #5b6670; margin-top: 10px; }
+.cs-score-goal { font-size: 14px; color: #5b6670; margin-top: 10px; }
 
 .cs-continue { margin-top: 18px; }
-.cs-continue-label { font-size: 16px; font-weight: 700; color: #0e2a33; }
+.cs-continue-label { font-size: 16px; font-weight: 600; color: #0e2a33; }
 .cs-continue-row {
   display: flex; align-items: center; gap: 12px;
   background: #fff; border-radius: 16px; padding: 14px; margin-top: 10px;
@@ -1116,10 +1087,12 @@
 }
 .cs-ico-mark { width: 18px; height: 18px; }
 .cs-continue-body { flex: 1; display: flex; flex-direction: column; gap: 7px; }
-.cs-continue-name { font-size: 15px; font-weight: 600; color: #0e2a33; }
+/* B1 Body: 15px Regular. At 600 it sat one pixel and no weight away from the
+   section label above it, so the row competed with its own heading. */
+.cs-continue-name { font-size: 15px; font-weight: 400; color: #0e2a33; }
 .cs-continue-bar { display: block; height: 6px; border-radius: 999px; background: #e6eaee; overflow: hidden; }
 .cs-continue-bar > span { display: block; width: 40%; height: 100%; background: #f0c04a; }
-.cs-continue-pct { font-size: 13px; color: #5b6670; }
+.cs-continue-pct { font-size: 14px; color: #5b6670; }
 .cs-continue-chev { font-size: 20px; color: #9aa7ae; }
 
 .cs-tabs {
@@ -1131,7 +1104,7 @@
   display: flex; flex-direction: column; align-items: center; gap: 5px;
   font-size: 12px; color: #93a1a9;
 }
-.cs-tab-on { color: #114b5f; font-weight: 700; }
+.cs-tab-on { color: #114b5f; font-weight: 600; }
 .cs-ico { width: 22px; height: 22px; }
 
 /* ── the swap sheet ── */
@@ -1157,8 +1130,8 @@
   86%, 100% { transform: translateY(100%); }
 }
 .cs-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.cs-sheet-title { font-size: 19px; font-weight: 700; color: #0e2a33; }
-.cs-sheet-sub { font-size: 13px; color: #5b6670; margin-top: 4px; }
+.cs-sheet-title { font-size: 18px; font-weight: 600; color: #0e2a33; }
+.cs-sheet-sub { font-size: 14px; color: #5b6670; margin-top: 4px; }
 .cs-sheet-close {
   position: relative;
   width: 34px; height: 34px; border-radius: 50%; background: #f0f2f4;
@@ -1167,9 +1140,12 @@
 .cs-opt { border: 1.5px solid #e1e6ea; border-radius: 16px; padding: 13px 15px; }
 .cs-opt-current { border-color: #114b5f; background: #eef4f6; }
 .cs-opt-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.cs-opt-title { font-size: 15px; font-weight: 700; color: #0e2a33; }
-.cs-opt-gain { font-size: 12px; font-weight: 700; color: #9a6e00; white-space: nowrap; }
-.cs-opt-meta { font-size: 13px; color: #5b6670; }
+/* B1 Body, like the continue row: these are option names the student reads,
+   not buttons. Semi Bold at 15 is the Button Medium token, which is why they
+   read as controls rather than content. */
+.cs-opt-title { font-size: 15px; font-weight: 400; color: #0e2a33; }
+.cs-opt-gain { font-size: 12px; font-weight: 600; color: #9a6e00; white-space: nowrap; }
+.cs-opt-meta { font-size: 14px; color: #5b6670; }
 .cs-sheet-foot { text-align: center; font-size: 15px; font-weight: 600; color: #114b5f; padding-top: 4px; }
 
 /* ── tap rings ── */
@@ -1193,7 +1169,7 @@
   .cs-phone { --phone-w: 188px; --phone-h: 407px; --s: 0.4513; }
   /* The hero's own sizing is more specific than the line above, so it has to
      be restated here or the hero phone stays at its desktop 300px. */
-  .pm-stage .cs-phone { --phone-w: 236px; --phone-h: 511px; --s: 0.5744; }
+  .pm-stage .cs-phone { --phone-w: 236px; --phone-h: 472px; --s: 0.5744; }
 }
 
 @media (prefers-reduced-motion: reduce) {

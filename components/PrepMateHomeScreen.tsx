@@ -20,7 +20,7 @@ type HomeScreenProps = {
    the gain/meta format come from the prototype; the two alternatives' figures
    are illustrative. */
 const SWAP_OPTIONS = [
-  { title: "Geometry & Trigonometry", gain: "est. +20–40", meta: "10 questions · about 12 min" },
+  { title: "Geometry", gain: "est. +20–40", meta: "10 questions · about 12 min" },
   { title: "Standard English Conventions", gain: "est. +15–30", meta: "12 questions · about 14 min" },
   { title: "Reading · Evidence", gain: "est. +10–25", meta: "8 questions · about 10 min" },
 ];
@@ -135,7 +135,7 @@ export function HomeScreen({ withSheet = false, withTaps = false }: HomeScreenPr
 
       <div className="cs-card">
         <div className="cs-card-label">◉ Study coach · Up next</div>
-        <div className="cs-card-title">Geometry &amp; Trigonometry</div>
+        <div className="cs-card-title">Geometry</div>
         <div className="cs-card-meta">10 questions · about 12 min</div>
         <div className="cs-card-why">
           <span className="cs-warn">!</span>
