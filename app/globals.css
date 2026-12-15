@@ -732,15 +732,15 @@
   background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
 }
 .pm-h1 {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   font-family: var(--font-heading), "Space Grotesk", Inter, sans-serif;
   font-size: clamp(2rem, 4vw, 3.1rem);
   font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; color: #0f172a;
 }
 .pm-sub {
-  margin: 14px 0 0;
-  font-family: var(--font-heading), "Space Grotesk", Inter, sans-serif;
-  font-size: 19px; line-height: 1.4; color: #64748b;
+  margin: 16px 0 0;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 18px; line-height: 1.6; color: #475569;
 }
 
 /* ── the screen, with its two tags ── */
@@ -828,8 +828,8 @@
 .pm-labels-rule .pm-tag { display: flex; flex-direction: column; align-items: flex-end; }
 .pm-labels-rule .pm-tag-chip {
   order: 2;
-  font-family: var(--font-heading, ui-sans-serif, system-ui);
-  font-size: 11px; font-weight: 700; line-height: 1.5;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 11px; font-weight: 600; line-height: 1.5;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: #0f172a;
   background: none; border: 0; border-radius: 0; padding: 0;
@@ -929,9 +929,9 @@
   padding: 14px 22px 0;
   display: flex;
   flex-direction: column;
-  /* Trial: Lexend body, Fraunces headlines (see the three rules below).
-     Poppins is what the 2025 system documents and what the PNG exports show —
-     this pairing is being tried on the live replica first. */
+  /* The 2026 AI layer's own type: Lexend for the interface, Fraunces for the
+     display strings below. The 2025 build stays in Poppins, and each part of
+     the case study documents its own system. */
   font-family: var(--font-lexend), var(--font-poppins), system-ui, sans-serif;
 }
 /* Only the H1-level strings take the serif; the 16-19px bold labels stay in

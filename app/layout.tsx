@@ -33,11 +33,10 @@ const poppins = Poppins({
    single weight next/font ships a static instance instead of the full variable
    face. Measured, not assumed — the @font-face rules all point at one file per
    family either way, which makes this look free when it is not. */
-/* Trial pairing for the PrepMate replica only — Fraunces headlines over Lexend
-   body. Lexend was developed with reading-proficiency research, which is an
-   argument an SAT prep product can actually make. Fraunces replaced Instrument
-   Serif here because Instrument ships Regular only: its headlines came out
-   lighter than the 16px labels beneath them and the hierarchy inverted. */
+/* The 2026 AI layer's typefaces — Fraunces display over Lexend interface.
+   Lexend was developed with reading-proficiency research, which is an argument
+   an SAT prep product can actually make. Poppins stays loaded for the 2025
+   build and the system that documents it. */
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
