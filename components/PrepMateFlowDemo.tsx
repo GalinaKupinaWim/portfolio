@@ -74,16 +74,36 @@ function SelfCheckScreen() {
 }
 
 /* Screen 2 — Home (states D–F) */
+/* The phone on its own, for places that supply their own surroundings — the
+   work-section cover, say, which has no caption and no screens documented
+   below it. Width drives the other two variables, so the proportions stay
+   correct by construction at any size. */
+export function PrepMateFlowPhone({ width = 236 }: { width?: number }) {
+  return (
+    <div
+      className="cs-phone cs-phone-static"
+      aria-hidden="true"
+      style={
+        {
+          "--phone-w": `${width}px`,
+          "--phone-h": `${Math.round(width * 2.164)}px`,
+          "--s": (width - 12) / 390,
+        } as React.CSSProperties
+      }
+    >
+      <div className="cs-phone-screen">
+        <SelfCheckScreen />
+        <HomeScreen withSheet withTaps />
+      </div>
+    </div>
+  );
+}
+
 export default function PrepMateFlowDemo() {
   return (
     <figure className="cs-flow mt-7 mb-0 mx-0">
       {/* Decorative: every screen here is documented in full below. */}
-      <div className="cs-phone cs-phone-static" aria-hidden="true">
-        <div className="cs-phone-screen">
-          <SelfCheckScreen />
-          <HomeScreen withSheet withTaps />
-        </div>
-      </div>
+      <PrepMateFlowPhone />
       <figcaption className="cs-flow-caption font-body text-[0.875rem]">
         The weekly check-in and Home, playing the path a student actually takes: pick a topic, see
         it against the coach&rsquo;s, take either, then swap the set if it still isn&rsquo;t right.

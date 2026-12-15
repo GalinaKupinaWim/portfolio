@@ -1,7 +1,81 @@
 "use client";
-import WaterImage from "./WaterImage";
+import AnnotatedImage, { type Note } from "./AnnotatedImage";
+import { PrepMateFlowPhone } from "./PrepMateFlowDemo";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef } from "react";
+
+/* The work section as an offset mosaic.
+
+   The old version was a featured card over a two-up grid — legible, and the
+   same shape as every other portfolio. Nothing here shares a baseline, so the
+   eye has to travel, which is the part that sticks. The intro moved into the
+   layout as a left rail rather than sitting above it as a heading block: it
+   now reads as the first column of the work rather than a preamble to it.
+
+   PrepMate gets the only portrait slab and holds the playable replica instead
+   of a screenshot. The other two carry hotspot notes on the image.
+
+   Why these cards are no longer one big <Link>: an anchor swallows the clicks
+   of any button inside it, so a card-wide link and an interactive replica (or
+   a hotspot) can't coexist. The heading and an explicit "Read the case study"
+   carry the navigation instead — which is also the more accessible shape,
+   since a whole-card anchor reads out its entire contents as link text. */
+
+const CARD_RIPPLE = 1.4;
+const CARD_SHEEN = 4;
+
+/* Aimed at the two-phone cover on the canvas: the "Why this one" screen in
+   front, "Today" behind it to the left. Percentages are of the 1240x775
+   composition, measured off the exported cover — redo them if the cover's
+   phone scales or overlap change.
+
+   The numbers are from the research tables in app/nutri/page.tsx. A note that
+   carries a finding earns its place; a note that restates the heading does not. */
+const NUTRI_NOTES: Note[] = [
+  {
+    // front phone, the whole row of three reason tiles
+    x: 56.8,
+    y: 62,
+    w: 23,
+    h: 13,
+    title: "Why, not just what",
+    body: "67% doubted nutrition apps were effective or worth it — the top barrier in research. So a suggestion shows the three things it was picked on.",
+  },
+  {
+    // front phone, the assumption strip and its Change control
+    x: 56.5,
+    y: 81.3,
+    w: 22,
+    h: 9,
+    title: "It admits what it guessed",
+    body: "It names what it assumed — and lets you change it.",
+  },
+  {
+    // back phone, the tangerine dinner row
+    x: 39.4,
+    y: 63,
+    w: 15.5,
+    h: 11,
+    title: "Nothing lands by itself",
+    body: "Tangerine is a proposal — nothing moves until you add.",
+  },
+];
+
+/* No coordinates: these say something true about the work without claiming a
+   place on the cover. Give them boxes only once that image has been measured
+   the way the NutriWise one was — and ground the copy in the write-up while
+   you're there. */
+const SFPL_NOTES: Note[] = [
+  {
+    title: "Grouped by task",
+    body: "Grouped by what patrons came to do, not by department.",
+  },
+  {
+    title: "Access up front",
+    body: "Requirements show on the service page itself.",
+  },
+];
 
 type Project = {
   num: string;
@@ -10,160 +84,132 @@ type Project = {
   image: string;
   title: string;
   desc: string;
-  role: string;
-  team: string;
-  year: string;
-  note?: string;
-  platforms: string[];
+  meta: string;
+  notes: Note[];
+  idPrefix: string;
   fit?: "cover" | "contain";
   bgColor?: string;
 };
 
-// Product mockups: full of device bezels and UI labels, all of which look
-// broken when bent. So the warp stays low and the highlight does the work —
-// see WaterImage for why.
-const CARD_RIPPLE = 1.4;
-const CARD_SHEEN = 4;
-
-// SAT leads as the featured case study.
-const featured: Project = {
-  num: "01",
-  name: "PrepMate",
-  href: "/sat",
-  image: "/images/sat-card.jpg",
-  title: "Building an adaptive SAT platform",
-  desc: "From 0 to 1: Crafting personalized learning journeys and balancing AI autonomy with student control.",
-  role: "UX/UI Design, Front-End",
-  team: "Team of 3 · Design lead",
-  year: "2025",
-  note: "+ 2026 AI strategy layer · solo",
-  platforms: ["Web app", "Mobile app"],
-};
-
-const projects: Project[] = [
+const annotated: Project[] = [
   {
     num: "02",
     name: "NutriWise",
     href: "/nutri",
-    image: "/images/nutri-card.jpg",
+    image: "/images/nutri-cover.webp",
     title: "Personalized nutrition, on your terms",
     desc: "Solo build. Turning user research into an AI-powered nutrition experience, designing a mixed-initiative approach that builds trust through transparent insights and meaningful user involvement.",
-    role: "UX Research, UX/UI Design",
-    team: "Solo",
-    year: "2025",
-    platforms: ["Mobile app"],
+    meta: "Solo · Research to build · Mobile · 2025",
+    notes: NUTRI_NOTES,
+    idPrefix: "nutri",
   },
   {
     num: "03",
     name: "SF Public Library",
     href: "/sfpl",
     image: "/images/sfpl-card-ia-clean.png",
-    title: "Rebuilding a library\u2019s information architecture",
+    title: "Rebuilding a library’s information architecture",
     desc: "Restructuring navigation and content to help patrons find and access library services faster and with less frustration.",
-    role: "Information Architecture, UX Research",
-    team: "Team of 3",
-    year: "2024",
-    platforms: ["Website"],
+    meta: "IA · Research · Team of 3 · Website · 2024",
+    notes: SFPL_NOTES,
+    idPrefix: "sfpl",
     fit: "contain",
     bgColor: "#E6E6E6",
   },
 ];
 
-function FeaturedCard({ p }: { p: Project }) {
+/* Whole-card click, without wrapping the card in an anchor.
+
+   The card can't be one big <Link>: the hotspot pills on the cover are real
+   buttons, and an anchor swallows their clicks. So the card stays plain markup
+   and the click is delegated — anything that is itself a control (the heading
+   link, "Read the case study", a hotspot pill) handles its own click and we
+   stay out of the way. The headline link is still a real anchor underneath, so
+   keyboard, middle-click and the crawler all see a normal link. */
+function useCardNav(href: string) {
+  const router = useRouter();
+  return useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      const hit = e.target as HTMLElement;
+      if (hit.closest("a, button, input, textarea, select, [role='button']")) return;
+      // a click that ends a text selection is a selection, not a navigation
+      if (window.getSelection()?.toString()) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) {
+        window.open(href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      router.push(href);
+    },
+    [href, router]
+  );
+}
+
+function CaseHeading({ p }: { p: Project }) {
   return (
-    <Link
-      href={p.href}
-      className="proj-card reveal group no-underline text-inherit block overflow-hidden"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-[1.35fr_1fr]">
-        {/* Image */}
-        <div
-          className="relative aspect-[16/11] md:aspect-auto md:min-h-[360px] overflow-hidden"
-          style={{ background: p.bgColor || "#e0ddd7" }}
-        >
-          <WaterImage
-            src={p.image}
-            alt={p.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 55vw"
-            strength={CARD_RIPPLE}
-            sheen={CARD_SHEEN}
-            className={`${p.fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-[600ms] group-hover:scale-[1.04]`}
-          />
-        </div>
-
-        {/* Details */}
-        <div className="flex flex-col pt-6 md:pt-1 md:pl-10 md:pb-1">
-          <div className="font-body text-[11px] tracking-[0.16em] uppercase text-[#4A5565] opacity-70 mb-4">
-            {p.num} · {p.name}
-          </div>
-          <h3
-            className="font-heading font-medium text-[#1a1a1a] tracking-[-0.01em]"
-            style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)", lineHeight: 1.12 }}
-          >
-            {p.title}
-          </h3>
-          <p className="font-body text-[0.98rem] text-[#4A5565] leading-relaxed mt-3 max-w-[42ch]">
-            {p.desc}
-          </p>
-
-          <div className="mt-auto pt-7">
-            <div className="border-t border-[rgba(26,26,26,0.12)] pt-4 font-body text-[13px] text-[#4A5565]">
-              {p.role} · {p.team} · {p.year}
-              {p.note && (
-                <span className="block mt-1 font-medium text-[#1B2B4B]">{p.note}</span>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-6 inline-flex items-center gap-1.5 font-body text-[13px] font-medium text-[#1B2B4B] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-            Read case study
-            <span aria-hidden>→</span>
-          </div>
-        </div>
-      </div>
+    <Link href={p.href} className="group no-underline block">
+      <h3 className="font-heading text-[1.5rem] font-medium text-[#1a1a1a] tracking-[-0.01em] leading-snug group-hover:text-[#1B2B4B] transition-colors duration-200 motion-reduce:transition-none">
+        {p.title}
+      </h3>
     </Link>
   );
 }
 
-function ProjectCard({ p }: { p: Project }) {
+function ReadLink({ href }: { href: string }) {
   return (
-    <Link href={p.href} className="proj-card reveal group no-underline text-inherit flex flex-col">
-      <div
-        className="aspect-[4/3] overflow-hidden relative mb-4"
-        style={{ background: p.bgColor || "#e0ddd7" }}
+    <Link
+      href={href}
+      className="group mt-4 inline-flex items-center gap-1.5 font-body text-[13px] font-medium text-[#1B2B4B] no-underline"
+    >
+      Read the case study
+      <span
+        aria-hidden
+        className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
       >
-        <WaterImage
-          src={p.image}
-          alt={p.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          strength={CARD_RIPPLE}
-          sheen={CARD_SHEEN}
-          className={`${p.fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-[600ms] group-hover:scale-105`}
-        />
-      </div>
-
-      <div className="font-body text-[11px] tracking-[0.16em] uppercase text-[#4A5565] opacity-70 mb-2">
-        {p.num} · {p.name}
-      </div>
-      <h3 className="font-heading text-[1.2rem] font-medium text-[#1a1a1a] tracking-[-0.01em] leading-snug">
-        {p.title}
-      </h3>
-      <p className="font-body text-[0.92rem] text-[#4A5565] leading-relaxed mt-2 max-w-[44ch]">
-        {p.desc}
-      </p>
-
-      <div className="mt-4 font-body text-[12px] text-[#4A5565]">
-        {p.role} · {p.team} · {p.year}
-        {p.note && <span className="block mt-1 font-medium text-[#1B2B4B]">{p.note}</span>}
-      </div>
+        →
+      </span>
     </Link>
+  );
+}
+
+function AnnotatedCard({ p }: { p: Project }) {
+  const navigate = useCardNav(p.href);
+  return (
+    <div className="proj-card" onClick={navigate}>
+      {/* The note count advertised something hidden. The titles are visible
+          under the image now, so the chip was just saying it twice. */}
+      <div className="pb-3">
+        <span className="font-body text-[11px] tracking-[0.16em] uppercase text-[#4A5565] opacity-70">
+          {p.num} · {p.name}
+        </span>
+      </div>
+
+      <AnnotatedImage
+        src={p.image}
+        alt={p.title}
+        notes={p.notes}
+        idPrefix={p.idPrefix}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        strength={CARD_RIPPLE}
+        sheen={CARD_SHEEN}
+        fit={p.fit}
+        bgColor={p.bgColor}
+      />
+
+      <div className="mt-[18px]">
+        <CaseHeading p={p} />
+        <p className="font-body text-[0.92rem] text-[#4A5565] leading-relaxed mt-2 max-w-[46ch]">
+          {p.desc}
+        </p>
+        <p className="font-body text-[12px] text-[#4A5565] mt-3">{p.meta}</p>
+        <ReadLink href={p.href} />
+      </div>
+    </div>
   );
 }
 
 export default function WorkSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const navigatePrepMate = useCardNav("/sat");
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -190,25 +236,83 @@ export default function WorkSection() {
 
   return (
     <section ref={sectionRef} id="work-sec" className="px-5 md:px-16 py-20">
-      <div className="reveal flex items-baseline justify-between mb-10">
-        <h2 className="font-body font-medium text-[#1a1a1a]" style={{ fontSize: "clamp(1.6rem,4vw,2.8rem)" }}>
+      <div className="reveal flex items-baseline justify-between mb-10 border-b border-[rgba(26,26,26,0.16)] pb-5">
+        <h2
+          className="font-body font-medium text-[#1a1a1a]"
+          style={{ fontSize: "clamp(1.6rem,4vw,2.8rem)" }}
+        >
           work.
         </h2>
         <span className="font-body text-[12px] tracking-[0.12em] uppercase text-[#4A5565] opacity-70">
-          3 case studies
+          3 case studies · 2024—2026
         </span>
       </div>
 
-      {/* Featured */}
-      <div className="mb-8">
-        <FeaturedCard p={featured} />
+      {/* Row one: the intro as a left rail, PrepMate as the only portrait slab */}
+      <div className="flex flex-wrap gap-10 items-start">
+        <div className="reveal flex-[1_1_280px] min-w-0 border-l border-[rgba(26,26,26,0.2)] pl-6">
+          <p className="font-heading text-[1.25rem] leading-[1.5] text-[#1a1a1a]">
+            I design systems that have to explain themselves — why this, what it&rsquo;s based on,
+            where to go next. An adaptive SAT platform, an AI nutrition app, and a public
+            library&rsquo;s information architecture.
+          </p>
+        </div>
+
+        <div
+          className="reveal proj-card flex-[999_1_520px] min-w-0"
+          onClick={navigatePrepMate}
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3">
+            <span className="font-body text-[11px] tracking-[0.16em] uppercase text-[#4A5565] opacity-70">
+              01 · PrepMate
+            </span>
+            <span className="font-body text-[11px] tracking-[0.12em] uppercase text-[#7F1D1D] font-medium">
+              The flow, on a loop
+            </span>
+          </div>
+
+          {/* The cover is the case study's own flow demo — the prototype
+              playing itself on a 24s loop. It brings its own device frame, so
+              this one supplies only the ground it stands on. */}
+          <div className="relative overflow-hidden bg-[#e8e3dc] px-6 py-10 md:px-10 flex items-center justify-center">
+            <div aria-hidden className="absolute -left-20 -top-16 w-64 h-64 rounded-full bg-white/50" />
+            <div aria-hidden className="absolute -right-24 -bottom-20 w-72 h-72 rounded-full bg-[#1B2B4B]/[0.06]" />
+            <div aria-hidden className="absolute left-1/2 top-1/2 w-[440px] h-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-[#1B2B4B]/[0.14]" />
+
+            <PrepMateFlowPhone width={240} />
+          </div>
+
+          <div className="mt-5">
+            <Link href="/sat" className="group no-underline block">
+              <h3
+                className="font-heading font-medium text-[#1a1a1a] tracking-[-0.01em] group-hover:text-[#1B2B4B] transition-colors duration-200 motion-reduce:transition-none"
+                style={{ fontSize: "clamp(1.5rem,2.6vw,1.95rem)", lineHeight: 1.15 }}
+              >
+                Building an adaptive SAT platform
+              </h3>
+            </Link>
+            <p className="font-body text-[0.98rem] text-[#4A5565] leading-relaxed mt-2.5 max-w-[52ch]">
+              From 0 to 1: Crafting personalized learning journeys and balancing AI autonomy with student control.
+            </p>
+            <p className="font-body text-[13px] text-[#4A5565] mt-4 pt-3.5 border-t border-[rgba(26,26,26,0.12)]">
+              UX/UI Design, Front-End · Team of 3 · Design lead · 2025
+              <span className="block mt-1 font-medium text-[#1B2B4B]">
+                + 2026 AI strategy layer · solo
+              </span>
+            </p>
+            <ReadLink href="/sat" />
+          </div>
+        </div>
       </div>
 
-      {/* Remaining case studies */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((p) => (
-          <ProjectCard key={p.href} p={p} />
-        ))}
+      {/* Row two: offset against each other, not against a grid line */}
+      <div className="flex flex-wrap gap-10 items-start mt-16">
+        <div className="reveal flex-[1_1_340px] min-w-0">
+          <AnnotatedCard p={annotated[0]} />
+        </div>
+        <div className="reveal flex-[1_1_340px] min-w-0 md:mt-[140px]">
+          <AnnotatedCard p={annotated[1]} />
+        </div>
       </div>
     </section>
   );
