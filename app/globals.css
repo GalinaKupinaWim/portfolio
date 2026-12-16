@@ -1176,7 +1176,104 @@
   .pm-stage .cs-phone { --phone-w: 236px; --phone-h: 472px; --s: 0.5744; }
 }
 
+/* ── the PrepMate card's explanation notes ───────────────────────────────
+   The same treatment as the case-study hero's margin notes (short rule above
+   uppercase caps), in the cover's own orange rather than ink, because here
+   they sit on #0E2A33. #F0A02E is SYSTEM_2026's streak flame and measures
+   about 7:1 on that ground.
+
+   Four notes, one per beat of the 24s loop, each handing over to the next —
+   a note is only ever on screen beside the thing it describes. The windows
+   below are read off the loop's own keyframes, not guessed:
+
+     0.7–3.1s   cs-chip-on picks Algebra          → "It asks before it tells"
+     3.6–9.1s   cs-compare-in shows both picks    → "Your pick, beside the coach's"
+     11.0–13.4s cs-show-home, the coach card      → "The AI picks, and says why"
+     13.9–20.2s cs-sheet-up, the swap sheet       → "The student takes it back"
+
+   They alternate sides so two are never in the same gutter, and the eye is
+   handed across the frame as the flow moves. If the loop's timing changes,
+   these four keyframes change with it. */
+.pm-card-note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 128px;
+  opacity: 0;
+}
+.pm-card-note-rule {
+  display: block;
+  height: 2px;
+  width: 24px;
+  background: #F0A02E;
+  margin-bottom: 8px;
+}
+.pm-card-note-text {
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F0A02E;
+}
+
+/* Each note's own window. 1.5% of 24s is a 0.36s fade — long enough to read
+   as a hand-off, short enough that the gap between notes isn't dead air. */
+.pm-card-note-ask     { animation: pm-note-ask 24s infinite; }
+.pm-card-note-compare { animation: pm-note-compare 24s infinite; }
+.pm-card-note-why     { animation: pm-note-why 24s infinite; }
+.pm-card-note-act     { animation: pm-note-act 24s infinite; }
+@keyframes pm-note-ask     { 0%, 1.5% { opacity: 0 } 3%, 13% { opacity: 1 } 14.5%, 100% { opacity: 0 } }
+@keyframes pm-note-compare { 0%, 15% { opacity: 0 } 16.5%, 38% { opacity: 1 } 39.5%, 100% { opacity: 0 } }
+@keyframes pm-note-why     { 0%, 44.5% { opacity: 0 } 46%, 55% { opacity: 1 } 56.5%, 100% { opacity: 0 } }
+@keyframes pm-note-act     { 0%, 56.5% { opacity: 0 } 58%, 83% { opacity: 1 } 84.5%, 100% { opacity: 0 } }
+
+/* One note hangs in the gutter left of the phone, the next in the gutter
+   right of it, each 24px off the frame: 144px = the phone's 120px half-width
+   plus that gap, measured from the centre so the notes track the frame
+   rather than the card's edge as the column reflows.
+
+   Verticals are measured against the rendered 240px frame, in cover
+   coordinates. Re-measure if either screen's layout changes. */
+.pm-card-note-ask,
+.pm-card-note-why {
+  right: calc(50% + 144px);
+  text-align: right;
+  align-items: flex-end;
+}
+.pm-card-note-compare,
+.pm-card-note-act {
+  left: calc(50% + 144px);
+  text-align: left;
+  align-items: flex-start;
+}
+/* Check-in: the chips row is centred on 181, the comparison on 239.
+   Home: the reason box starts at 200, the button row is centred on 298.
+   The "why" note aligns its first line to the box's top, as the hero's does;
+   the other three centre on their row. */
+.pm-card-note-ask     { top: 160px; }
+.pm-card-note-compare { top: 218px; }
+.pm-card-note-why     { top: 190px; }
+.pm-card-note-act     { top: 272px; }
+
+/* Between these widths the card shares its row, so the cover is ~550px and
+   the gutters are barely wider than the notes. Narrower notes, held closer
+   to the frame, rather than notes clipped by the cover's edge. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .pm-card-note { width: 100px; }
+  .pm-card-note-ask,
+  .pm-card-note-why { right: calc(50% + 138px); }
+  .pm-card-note-compare,
+  .pm-card-note-act { left: calc(50% + 138px); }
+}
+/* Below this there is no gutter to hang in — the cover is all phone. */
+@media (max-width: 900px) {
+  .pm-card-note { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pm-card-note,
   .cs-phone, .cs-screen-check, .cs-screen-home, .cs-chip-picked,
   .cs-compare, .cs-tap, .cs-btn-ghost, .cs-sheet, .cs-sheet-scrim, .cs-explain, .cs-choice, .cs-btn-coach,
   .cs-dot-first, .cs-dot-second {
@@ -1184,6 +1281,10 @@
   }
   /* Settle on the most informative frame: the pick shown against the coach's. */
   .cs-screen-home { opacity: 0; }
+  /* That frame is the check-in with both picks shown, so of the four notes
+     only the one describing it stays. */
+  .pm-card-note { opacity: 0; }
+  .pm-card-note-compare { opacity: 1; }
   .cs-chip-picked { background: #114b5f; border-color: #114b5f; color: #fff; }
   .cs-compare, .cs-explain, .cs-choice { opacity: 1; transform: none; }
   .cs-tap { opacity: 0; }

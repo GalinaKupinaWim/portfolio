@@ -331,20 +331,31 @@ export default function WorkSection() {
               aria-hidden
               className="absolute left-1/2 top-1/2 h-[520px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-[40px] bg-[#2A6A7F]/40 blur-[40px]"
             />
-            {/* A caption for 24 seconds of silent animation: it tells you what
-                to watch for. It said "12 days" first, which the phone's own
-                header already shows a few centimetres to the right — and the
-                words it could have used instead ("explains", "why") are the
-                rail's, directly above. A maths teacher's phrase belongs to
-                this product and to nothing else on the page. */}
-            <div
-              aria-hidden
-              className="absolute left-8 top-8 inline-flex items-center gap-2 rounded-full bg-[#F5C344]/[0.14] px-3 py-1.5"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F0A02E]" />
-              <span className="font-body text-[11px] tracking-[0.16em] uppercase text-[#F5C344]">
-                It shows its work
-              </span>
+            {/* The chip that used to sit top-left said "It shows its work" —
+                a caption for the whole 24 seconds, parked away from anything
+                it described. These four point instead, and hand over to each
+                other as the loop plays — ask, compare, pick, hand back — so
+                there is never a note beside a screen it does not describe.
+                The last two are the case study's own margin notes, the pair
+                that annotate this exact screen in the hero, so the card and
+                the page it opens make one argument in one wording. Styling,
+                placement and timing live in globals.css under .pm-card-note;
+                the windows there are read off the loop's own keyframes. */}
+            <div aria-hidden className="pm-card-note pm-card-note-ask">
+              <span className="pm-card-note-rule" />
+              <span className="pm-card-note-text">It asks before it tells</span>
+            </div>
+            <div aria-hidden className="pm-card-note pm-card-note-compare">
+              <span className="pm-card-note-rule" />
+              <span className="pm-card-note-text">Your pick, beside the coach&rsquo;s</span>
+            </div>
+            <div aria-hidden className="pm-card-note pm-card-note-why">
+              <span className="pm-card-note-rule" />
+              <span className="pm-card-note-text">The AI picks, and says why</span>
+            </div>
+            <div aria-hidden className="pm-card-note pm-card-note-act">
+              <span className="pm-card-note-rule" />
+              <span className="pm-card-note-text">The student takes it back</span>
             </div>
 
             <PrepMateFlowPhone width={240} />
