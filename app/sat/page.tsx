@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import CaseStudyNav from "@/components/CaseStudyNav";
 import PrepMateHero, { type HeroLabels } from "@/components/PrepMateHero";
 import PrepMateFlowDemo from "@/components/PrepMateFlowDemo";
-import PrepMateDesignSystem, { SYSTEM_2025, SYSTEM_2026 } from "@/components/PrepMateDesignSystem";
+import PrepMateDesignSystem, { SYSTEM_2025 } from "@/components/PrepMateDesignSystem";
 
 /* Which hero label treatment to show. Change this one word and save:
    "note" — quiet grey margin note, hairline leader
@@ -602,15 +602,6 @@ export default function SATPage() {
         </div>
 
         {/* 2b · The screens, one at a time */}
-        <H3>The design system behind them</H3>
-        <Body className="max-w-3xl">
-          The AI layer runs on its own type: Fraunces carries the screen&apos;s voice, Lexend the
-          interface. Lexend was developed with reading-proficiency research, which matters more in a
-          product students read under time pressure than it would almost anywhere else. The 2025
-          system below is unchanged &mdash; Poppins throughout.
-        </Body>
-        <PrepMateDesignSystem system={SYSTEM_2026} />
-
         <H3>The six screens</H3>
         <Sm className="max-w-[820px]">
           Each screen puts one AI signal into the interface, and each one is shown against the 2025
