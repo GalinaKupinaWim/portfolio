@@ -273,11 +273,54 @@ export default function WorkSection() {
 
           {/* The cover is the case study's own flow demo — the prototype
               playing itself on a 24s loop. It brings its own device frame, so
-              this one supplies only the ground it stands on. */}
-          <div className="relative overflow-hidden bg-[#e8e3dc] px-6 py-10 md:px-10 flex items-center justify-center">
-            <div aria-hidden className="absolute -left-20 -top-16 w-64 h-64 rounded-full bg-white/50" />
-            <div aria-hidden className="absolute -right-24 -bottom-20 w-72 h-72 rounded-full bg-[#1B2B4B]/[0.06]" />
-            <div aria-hidden className="absolute left-1/2 top-1/2 w-[440px] h-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-[#1B2B4B]/[0.14]" />
+              this one supplies only the ground it stands on.
+
+              That ground is PrepMate's, not a second NutriWise: the organic
+              blobs and the dashed circle were NutriWise's grammar. Here the
+              coach card's own ink becomes the whole field and the screen is
+              the only lit thing on the card — which is how the flow was drawn
+              to be read. Every colour is SYSTEM_2026 from the case study's
+              own system sheet: #0E2A33 ink, #F5C344 action amber, #F0A02E
+              streak flame. */}
+          <div className="relative overflow-hidden px-6 py-10 md:px-10 flex items-center justify-center bg-[#0E2A33]">
+            {/* graph paper, ruled in light this time — squared paper is what
+                test prep looks like, and it keeps the field from going flat */}
+            <div
+              aria-hidden
+              className="absolute inset-0"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px)",
+                backgroundSize: "34px 34px",
+              }}
+            />
+            {/* The device's bezel is near-black and the ground is nearly as
+                dark, so the silhouette needs something behind it: a warm cast
+                first, then a cooler one tight to the phone. Without these the
+                frame disappears and the screen looks like a floating card. */}
+            <div
+              aria-hidden
+              className="absolute left-1/2 top-1/2 h-[560px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[#F5C344]/[0.10] blur-[70px]"
+            />
+            <div
+              aria-hidden
+              className="absolute left-1/2 top-1/2 h-[520px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-[40px] bg-[#2A6A7F]/40 blur-[40px]"
+            />
+            {/* A caption for 24 seconds of silent animation: it tells you what
+                to watch for. It said "12 days" first, which the phone's own
+                header already shows a few centimetres to the right — and the
+                words it could have used instead ("explains", "why") are the
+                rail's, directly above. A maths teacher's phrase belongs to
+                this product and to nothing else on the page. */}
+            <div
+              aria-hidden
+              className="absolute left-8 top-8 inline-flex items-center gap-2 rounded-full bg-[#F5C344]/[0.14] px-3 py-1.5"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F0A02E]" />
+              <span className="font-body text-[11px] tracking-[0.16em] uppercase text-[#F5C344]">
+                It shows its work
+              </span>
+            </div>
 
             <PrepMateFlowPhone width={240} />
           </div>

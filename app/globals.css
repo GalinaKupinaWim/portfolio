@@ -1412,18 +1412,3 @@
   .about-word { transition: none; }
   .about-word:hover { transition: none; }
 }
-
-/* ── /work-sketch only — a scratch route, delete with it ──
-   The flow demo normally loops on its own. In a card it should rest on a
-   poster frame and play on intent, so every animation inside the frame is
-   paused and released on hover. The frame's own entry animation is left
-   alone: pausing that one holds it at opacity 0 and the phone vanishes. */
-.wk-live .cs-flow { gap: 0; }
-.wk-live .cs-flow-caption { display: none; }
-.wk-live .cs-phone * { animation-play-state: paused; }
-.wk-live:hover .cs-phone * { animation-play-state: running; }
-.wk-live:hover .wk-hint { opacity: 0; }
-.wk-hint { transition: opacity 0.25s ease; }
-@media (prefers-reduced-motion: reduce) {
-  .wk-live:hover .cs-phone * { animation-play-state: paused; }
-}
