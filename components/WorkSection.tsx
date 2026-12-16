@@ -236,16 +236,13 @@ export default function WorkSection() {
 
   return (
     <section ref={sectionRef} id="work-sec" className="px-5 md:px-16 py-20">
-      <div className="reveal flex items-baseline justify-between mb-10 border-b border-[rgba(26,26,26,0.16)] pb-5">
+      <div className="reveal mb-10 border-b border-[rgba(26,26,26,0.16)] pb-5">
         <h2
           className="font-body font-medium text-[#1a1a1a]"
           style={{ fontSize: "clamp(1.6rem,4vw,2.8rem)" }}
         >
           work.
         </h2>
-        <span className="font-body text-[12px] tracking-[0.12em] uppercase text-[#4A5565] opacity-70">
-          3 case studies · 2024—2026
-        </span>
       </div>
 
       {/* Row one: the intro as a left rail, PrepMate as the only portrait slab */}
