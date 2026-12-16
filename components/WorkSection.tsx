@@ -1,5 +1,6 @@
 "use client";
 import AnnotatedImage, { type Note } from "./AnnotatedImage";
+import SFPLCover from "./SFPLCover";
 import { PrepMateFlowPhone } from "./PrepMateFlowDemo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -66,14 +67,34 @@ const NUTRI_NOTES: Note[] = [
    place on the cover. Give them boxes only once that image has been measured
    the way the NutriWise one was — and ground the copy in the write-up while
    you're there. */
+/* Measured off the rendered cover, not estimated: the prototype sits at
+   32.81% / 7.02% of the cover and fills 63.58% × 85.96% of it, so each box
+   below is that mapping applied to the element's place in the 600×507
+   export. Re-measure if the cover's padding or the screen's width changes. */
 const SFPL_NOTES: Note[] = [
   {
+    x: 53.9,
+    y: 38.4,
+    w: 16.7,
+    h: 4.4,
     title: "Grouped by task",
-    body: "Grouped by what patrons came to do, not by department.",
+    body: "Library Catalog, Events & Workshops, Teens & Kids — grouped by what patrons came to do, not by the department that owns it.",
   },
   {
-    title: "Access up front",
-    body: "Requirements show on the service page itself.",
+    x: 64.6,
+    y: 69.3,
+    w: 38.3,
+    h: 11,
+    title: "What they couldn’t find",
+    body: "E-books and audiobooks, surfaced under the catalogue. The four worst tasks went from under 25% success to 63–100%.",
+  },
+  {
+    x: 67,
+    y: 35.1,
+    w: 5.9,
+    h: 3.8,
+    title: "Still unresolved",
+    body: "Disability assistance went the other way — 75% down to 50%. The one result the restructure made worse.",
   },
 ];
 
@@ -81,7 +102,9 @@ type Project = {
   num: string;
   name: string;
   href: string;
-  image: string;
+  /* A cover is either an exported image or a built composition — never both. */
+  image?: string;
+  cover?: React.ReactNode;
   title: string;
   desc: string;
   meta: string;
@@ -107,14 +130,13 @@ const annotated: Project[] = [
     num: "03",
     name: "SF Public Library",
     href: "/sfpl",
-    image: "/images/sfpl-card-ia-clean.png",
+    cover: <SFPLCover />,
     title: "Rebuilding a library’s information architecture",
     desc: "Restructuring navigation and content to help patrons find and access library services faster and with less frustration.",
     meta: "IA · Research · Team of 3 · Website · 2024",
     notes: SFPL_NOTES,
     idPrefix: "sfpl",
-    fit: "contain",
-    bgColor: "#E6E6E6",
+    bgColor: "#F3EDE4",
   },
 ];
 
@@ -183,17 +205,23 @@ function AnnotatedCard({ p }: { p: Project }) {
         </span>
       </div>
 
-      <AnnotatedImage
-        src={p.image}
-        alt={p.title}
-        notes={p.notes}
-        idPrefix={p.idPrefix}
-        sizes="(max-width: 768px) 100vw, 50vw"
-        strength={CARD_RIPPLE}
-        sheen={CARD_SHEEN}
-        fit={p.fit}
-        bgColor={p.bgColor}
-      />
+      {p.cover ? (
+        <AnnotatedImage notes={p.notes} idPrefix={p.idPrefix} bgColor={p.bgColor}>
+          {p.cover}
+        </AnnotatedImage>
+      ) : (
+        <AnnotatedImage
+          src={p.image}
+          alt={p.title}
+          notes={p.notes}
+          idPrefix={p.idPrefix}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          strength={CARD_RIPPLE}
+          sheen={CARD_SHEEN}
+          fit={p.fit}
+          bgColor={p.bgColor}
+        />
+      )}
 
       <div className="mt-[18px]">
         <CaseHeading p={p} />

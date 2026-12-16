@@ -40,13 +40,19 @@ export type Note = {
 };
 
 type Props = {
-  src: string;
-  alt: string;
+  /* Either an image to annotate, or a composition to annotate. A cover that
+     is built rather than exported — the SFPL one, which lays a result card
+     over the prototype — comes in as children; the pills, the dim, the box
+     and the note panel work the same either way, because they only ever
+     measured the stage, never the picture. */
+  src?: string;
+  alt?: string;
+  children?: React.ReactNode;
   notes: Note[];
   idPrefix: string;
-  sizes: string;
-  strength: number;
-  sheen: number;
+  sizes?: string;
+  strength?: number;
+  sheen?: number;
   fit?: "cover" | "contain";
   bgColor?: string;
   aspect?: string;
@@ -57,6 +63,7 @@ const PANEL = "rounded-xl bg-[#1B2B4B]/[0.92] text-white";
 export default function AnnotatedImage({
   src,
   alt,
+  children,
   notes,
   idPrefix,
   sizes,
@@ -94,15 +101,17 @@ export default function AnnotatedImage({
       style={{ aspectRatio: aspect, background: bgColor || "#e0ddd7" }}
       onMouseLeave={() => setActive(null)}
     >
-      <WaterImage
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        strength={strength}
-        sheen={sheen}
-        className={fit === "contain" ? "object-contain" : "object-cover"}
-      />
+      {children ?? (
+        <WaterImage
+          src={src!}
+          alt={alt!}
+          fill
+          sizes={sizes!}
+          strength={strength!}
+          sheen={sheen!}
+          className={fit === "contain" ? "object-contain" : "object-cover"}
+        />
+      )}
 
       {/* A box traced round the element plus an enormous spread shadow: one
           element does both the highlight and the dim, so they can never drift
