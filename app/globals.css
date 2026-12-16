@@ -970,26 +970,30 @@
 .cs-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #5b6670; }
 .cs-title { font-size: 25px; font-weight: 600; line-height: 1.22; color: #0e2a33; margin-top: 8px; }
 .cs-sub { font-size: 14px; color: #5b6670; margin-top: 8px; }
-.cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+/* The options sit in equal air: this gap matches .cs-compare's margin-top
+   below them, so the row is spaced the same on both sides. Change one and
+   change the other. */
+.cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .cs-chip {
   position: relative;
   font-size: 15px; font-weight: 600; color: #0e2a33; background: #fff;
   border: 1px solid #d5dce1; border-radius: 999px; padding: 10px 16px; line-height: 1;
 }
 .cs-chip-picked { animation: cs-chip-on 24s infinite; }
-/* The chip carries the selection only until the comparison appears at 4.2s —
+/* The chip carries the selection only until the comparison appears at 3.0s —
    from then on "Your pick: Algebra" states it, so the chip hands over. */
 @keyframes cs-chip-on {
-  0%, 11.5%    { background: #fff; border-color: #d5dce1; color: #0e2a33; }
-  12.5%, 16.5% { background: #114b5f; border-color: #114b5f; color: #fff; }
-  17.5%, 100%  { background: #fff; border-color: #d5dce1; color: #0e2a33; }
+  0%, 6%      { background: #fff; border-color: #d5dce1; color: #0e2a33; }
+  7%, 11%     { background: #114b5f; border-color: #114b5f; color: #fff; }
+  12.5%, 100% { background: #fff; border-color: #d5dce1; color: #0e2a33; }
 }
 
 .cs-compare { display: flex; gap: 10px; margin-top: 20px; animation: cs-compare-in 24s infinite; }
-/* One second after the pick, so it reads as the result of it. */
+/* Just after the pick, so it reads as the result of it. The screen used to
+   stand half empty for 3.7s of every loop waiting for this. */
 @keyframes cs-compare-in {
-  0%, 15.5%   { opacity: 0; transform: translateY(10px); }
-  17.5%, 100% { opacity: 1; transform: translateY(0); }
+  0%, 10.5%   { opacity: 0; transform: translateY(10px); }
+  12.5%, 100% { opacity: 1; transform: translateY(0); }
 }
 .cs-compare-col {
   flex: 1; display: flex; flex-direction: column; gap: 4px;
